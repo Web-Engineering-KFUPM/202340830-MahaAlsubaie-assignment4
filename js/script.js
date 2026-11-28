@@ -1,5 +1,5 @@
 /* =========================================================
-   Maha Alsubaie — Portfolio Script (Assignment 3)
+   Maha Alsubaie — Portfolio Script (Assignment 4)
    Shared by index.html and the project detail pages.
 
    Each feature lives in its own init function and looks up
