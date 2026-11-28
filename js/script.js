@@ -895,6 +895,41 @@
   }
 
   /* ---------------------------------------------------------
+     8. "A thought behind this" notes on the project folders
+        A note peeks out of each folder. Clicking it opens the
+        full note as a window (<dialog>) over a blurred page.
+        The browser's showModal() gives us for free: Escape to
+        close, keyboard focus kept inside, and the ::backdrop.
+     --------------------------------------------------------- */
+  function initThoughts() {
+    document.querySelectorAll(".pc-peek").forEach((peek) => {
+      const dialog = document.getElementById(peek.getAttribute("aria-controls"));
+      if (!dialog || typeof dialog.showModal !== "function") {
+        peek.hidden = true; // very old browser: hide the note instead of a button that does nothing
+        return;
+      }
+
+      peek.addEventListener("click", () => dialog.showModal());
+
+      dialog.querySelector(".thought-close")?.addEventListener("click", () => dialog.close());
+
+      // A click on the blurred area around the note closes it. The click lands on
+      // the <dialog> itself only outside its content box (that area is the backdrop).
+      dialog.addEventListener("click", (event) => {
+        if (event.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        const inside =
+          event.clientX >= box.left && event.clientX <= box.right &&
+          event.clientY >= box.top && event.clientY <= box.bottom;
+        if (!inside) dialog.close();
+      });
+
+      // Send keyboard focus back to the note that opened the window.
+      dialog.addEventListener("close", () => peek.focus({ preventScroll: true }));
+    });
+  }
+
+  /* ---------------------------------------------------------
      Start everything
      --------------------------------------------------------- */
   initScrollReveal();
@@ -904,4 +939,5 @@
   initProjectFilter();
   initContactForm();
   initArticles();
+  initThoughts();
 })();

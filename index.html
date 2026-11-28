@@ -165,8 +165,14 @@
                mobile = stacked cards with a raised side tab. -->
 
           <!-- Project 1: Seraj -->
-          <a class="folder-card pc-lavender reveal" href="projects/seraj.html" data-category="uiux" data-date="2024-11">
+          <article class="folder-card pc-lavender reveal" data-category="uiux" data-date="2024-11">
             <span class="pc-back" aria-hidden="true"></span>
+            <!-- "A thought behind this": a note tucked into the folder. Only its top
+                 edge shows; clicking it opens the full note in a window (dialog below). -->
+            <button type="button" class="pc-peek" aria-haspopup="dialog" aria-controls="thought-seraj"
+                    aria-label="Read a thought behind Seraj">
+              <span aria-hidden="true">a thought ✎</span>
+            </button>
             <div class="pc-paper">
               <img src="assets/images/seraj.webp" alt="Seraj game on a phone: a low-poly map of Saudi regions with a lantern character"
                    width="378" height="239" loading="lazy" decoding="async" />
@@ -191,14 +197,27 @@
                   <li>Figma</li>
                   <li>Heritage</li>
                 </ul>
-                <span class="card-link">View project <span class="arrow" aria-hidden="true">→</span></span>
+                <a class="card-link" href="projects/seraj.html">View project <span class="arrow" aria-hidden="true">→</span></a>
               </div>
             </div>
-          </a>
+
+            <dialog id="thought-seraj" class="thought-dialog" aria-labelledby="thought-seraj-title">
+              <button type="button" class="thought-close" aria-label="Close the note" autofocus>&times;</button>
+              <p class="thought-label">A thought behind this</p>
+              <h3 id="thought-seraj-title" class="thought-title">Seraj</h3>
+              <p class="thought-text">Saudi Arabia is changing fast, and new opportunities are growing everywhere. How can we be part of them and help shape that growth? That question is where Seraj began.</p>
+            </dialog>
+          </article>
 
           <!-- Project 2: GSR Hackathon -->
-          <a class="folder-card pc-lime reveal" href="projects/gsr-hackathon.html" data-category="web" data-date="2025-06">
+          <article class="folder-card pc-lime reveal" data-category="web" data-date="2025-06">
             <span class="pc-back" aria-hidden="true"></span>
+            <!-- "A thought behind this": a note tucked into the folder. Only its top
+                 edge shows; clicking it opens the full note in a window (dialog below). -->
+            <button type="button" class="pc-peek" aria-haspopup="dialog" aria-controls="thought-gsr"
+                    aria-label="Read a thought behind GSR Hackathon Website">
+              <span aria-hidden="true">a thought ✎</span>
+            </button>
             <div class="pc-paper">
               <img src="assets/images/gsr-hackathon.webp" alt="Global Student Research 2026 logo for the GSR Hackathon"
                    width="378" height="239" loading="lazy" decoding="async" />
@@ -223,10 +242,17 @@
                   <li>Responsive</li>
                   <li>WordPress</li>
                 </ul>
-                <span class="card-link">View project <span class="arrow" aria-hidden="true">→</span></span>
+                <a class="card-link" href="projects/gsr-hackathon.html">View project <span class="arrow" aria-hidden="true">→</span></a>
               </div>
             </div>
-          </a>
+
+            <dialog id="thought-gsr" class="thought-dialog" aria-labelledby="thought-gsr-title">
+              <button type="button" class="thought-close" aria-label="Close the note" autofocus>&times;</button>
+              <p class="thought-label">A thought behind this</p>
+              <h3 id="thought-gsr-title" class="thought-title">GSR Hackathon Website</h3>
+              <p class="thought-text">Taking part in a hackathon starts before the event, with knowing the details and understanding the experience. So my goal was to present the information clearly and in order, so participants could find what they need easily.</p>
+            </dialog>
+          </article>
 
         </div>
 

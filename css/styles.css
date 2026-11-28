@@ -12,6 +12,7 @@
   --lime: #d9fc8d;
   --lemon: #fffb7f;
   --mist: #d9e2f9;
+  --note: #fdf6d8;               /* soft pastel cream for the sticky notes */
   --on-pastel: #19090b;          /* text placed on a pastel surface */
 
   /* Surfaces and text */
@@ -904,6 +905,161 @@ body[data-theme="dark"] .card-tags li {
   color: var(--accent);
 }
 
+/* "Stretched link": an invisible layer makes the whole folder front
+   clickable, while the card itself stays an <article> (a button can't
+   sit inside a link). */
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ---------- "A thought behind this" ---------- */
+/* The note is tucked into the folder: it sits behind the paper, so only its
+   top edge shows. Hover lifts it with a small tilt; a click opens it as a window. */
+.pc-peek {
+  --note-tilt: 3deg;
+  position: absolute;
+  z-index: 0; /* behind the paper, in front of the folder back */
+  top: 6px;
+  right: 34px;
+  width: 128px;
+  height: 84px;
+  display: flex;
+  align-items: flex-start; /* buttons centre their text by default; keep it at the top edge */
+  padding: 9px 12px 0;
+  border: none;
+  border-radius: 6px 6px 0 0;
+  background: var(--note);
+  box-shadow: 0 -2px 10px rgba(25, 9, 11, 0.08);
+  color: var(--on-pastel);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transform: rotate(var(--note-tilt));
+  transform-origin: bottom left;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pc-peek span {
+  display: block;
+  line-height: 1.2;
+}
+
+/* When the paper moves up on card hover, the note moves up a bit more */
+.folder-card:hover .pc-peek {
+  transform: translateY(-20px) rotate(var(--note-tilt));
+}
+
+.folder-card .pc-peek:hover,
+.folder-card .pc-peek:focus-visible {
+  --note-tilt: 7deg;
+  transform: translateY(-30px) rotate(var(--note-tilt));
+}
+
+.pc-peek:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Hidden when JavaScript is off, because the window needs it */
+html:not(.js) .pc-peek {
+  display: none;
+}
+
+/* The full note: a native <dialog>. ::backdrop is the layer behind it,
+   blurred so the site stays visible but out of focus. */
+.thought-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(460px, calc(100% - 40px));
+  max-height: calc(100% - 40px);
+  overflow-y: auto;
+  padding: 30px 30px 32px;
+  border: none;
+  border-radius: 18px;
+  background-color: var(--note);
+  background-image: linear-gradient(transparent 31px, rgba(25, 9, 11, 0.06) 32px);
+  background-size: 100% 32px; /* faint ruled lines, like notebook paper */
+  color: var(--on-pastel);
+  box-shadow: 0 24px 60px rgba(25, 9, 11, 0.25);
+}
+
+.thought-dialog[open] {
+  animation: note-open 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.thought-dialog::backdrop {
+  background: rgba(25, 9, 11, 0.25);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.thought-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.thought-title {
+  font-size: 1.4rem;
+  line-height: 1.3;
+  margin: 4px 0 12px;
+}
+
+.thought-text {
+  font-size: 1.05rem;
+  line-height: 32px; /* matches the ruled lines */
+}
+
+.thought-close {
+  position: absolute;
+  z-index: 1; /* above the label, whose opacity puts it on its own layer */
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--on-pastel);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.thought-close:hover {
+  transform: rotate(90deg);
+}
+
+.thought-close:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes note-open {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(-6deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .card-link .arrow {
   display: inline-block;
   transition: transform 0.25s ease;
@@ -1003,6 +1159,24 @@ body[data-theme="dark"] .card-tags li {
 
   .card-link {
     color: #3d2b9e;
+  }
+
+  /* On phones the note peeks out above the card's top-right corner */
+  .pc-peek {
+    top: -16px;
+    right: 22px;
+    height: 64px;
+  }
+
+  .folder-card:hover .pc-peek {
+    transform: rotate(var(--note-tilt));
+  }
+
+  /* the image sits above the note, so only the note's top edge shows */
+  .pc-paper {
+    position: relative;
+    inset: auto; /* drop the laptop offsets (top/left/right), or "relative" would shift it */
+    z-index: 1;
   }
 
   .folder-card:hover .pc-paper {
