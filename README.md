@@ -1,119 +1,442 @@
-# 202340830-MahaAlsubaie-assignment3
-
-**Web Engineering — Assignment 3: Advanced Functionality**
-
-**Name:** Maha Alsubaie
-**Student ID:** 202340830
-
-**Live site (optional):** _add your GitHub Pages / Netlify / Vercel link here_
-
-## Description
-
-This is the third version of my personal portfolio, built with plain HTML, CSS
-and JavaScript. The theme is a **folder**: ideas, projects and progress "tucked
-inside my folder". Assignment 3 builds on Assignments 1 and 2 and adds:
-
-- live **programming articles** from an external API,
-- a **project explorer** that can be filtered, searched and sorted,
-- a **smart contact form** that checks every field before it can be sent,
-- more **remembered preferences**,
-- **performance** work (Lighthouse 100 in every category),
-- a new **colour palette**, **glass** buttons and **folder-style** project cards.
-
-There are no frameworks, libraries, build tools or backend. Everything runs in
-the browser from static files.
-
-## What's New in Assignment 3
-
-| Requirement | Feature |
+# Technical Documentation
+ 
+**Project:** 202340830-MahaAlsubaie-assignment4
+**Author:** Maha Alsubaie (202340830)
+**Based on:** Assignment 3 portfolio (`202340830-MahaAlsubaie-assignment3`)
+**Live site:** https://mha-20.github.io/202340830-MahaAlsubaie-assignment4/
+ 
+## 1. Technologies Used
+ 
+- **HTML5**: semantic structure (`header`, `main`, `section`, `article`, `nav`,
+  `form`, `time`, `dialog`, `footer`), ARIA attributes for live regions and
+  pressed/invalid/disabled/expanded states
+- **CSS3**: custom properties (design tokens) for light/dark themes, Grid,
+  Flexbox, `aspect-ratio`, `backdrop-filter` (glass and the blurred window
+  background), `::backdrop`, `:has()`, `min()`, `::before` / `::after`,
+  `@keyframes`, media queries, `prefers-reduced-motion`
+- **Vanilla JavaScript (ES6+)**: `fetch` with `async/await`, `AbortController`,
+  `FormData`, `IntersectionObserver`, `HTMLDialogElement.showModal()`,
+  `Intl.RelativeTimeFormat`, `localStorage` / `sessionStorage`, `Map`,
+  destructuring, default parameters, optional chaining, template literals
+- **External services** (all free, no API key in the code):
+  - [GitHub REST API](https://docs.github.com/en/rest/commits/commits): latest commits for *What's New*
+  - [DEV.to API](https://developers.forem.com/api): programming articles
+  - [Formspree](https://formspree.io/): delivers contact form messages to my email
+- **Hosting:** GitHub Pages, from the `main` branch
+- No frameworks, libraries, build step or server of my own. The script is a
+  classic (non-module) script, so the site also opens from the file system.
+## 2. What Changed From Assignment 3
+ 
+| Area | Assignment 3 | Assignment 4 |
+|---|---|---|
+| Project folders | Whole card is one link | Card is an `<article>` with a "stretched" link, so it can also hold a button; a **"A thought behind this"** note peeks out of each folder and opens in a `<dialog>` window over a blurred page |
+| Site updates | None | **What's New in My Folder?** reads the repository's latest commits from the GitHub API |
+| Contact form | Sending was simulated ("Your message has been received" with nothing sent) | Sent to my email through **Formspree**, with error, timeout and offline messages; the visitor's text is kept on failure |
+| Footer | Copyright line | GitHub, LinkedIn and email links on every page |
+| Code | Cache and fetch logic inside the articles feature | `createTimedCache` and `fetchJson` shared by the articles and the updates |
+| Phones | Header grew to 158 px with wrapping links; cards overflowed at 320 px | Two-row header (96 px) with a sideways-scrolling link row; cards never wider than the screen |
+| Markup | Uneven indentation; name box allowed 40 characters while the code accepted 30 | Consistent indentation; `maxlength="30"` matches the code |
+| Deployment | Not deployed | Live on GitHub Pages |
+ 
+## 3. Page Structure (`index.html`)
+ 
+1. **Hero (`#hero`)**: greeting form, label, title, intro, button, and a
+   decorative folder stack (`.hero-folders`, `aria-hidden`).
+2. **About (`#about`)**: text and skill pills.
+3. **Projects (`#projects`)**:
+   - `.projects-controls`: search box, category buttons (`data-filter`),
+     sort menu (`#project-sort`), result count
+   - `#projects-grid`: one `<article class="folder-card">` per project, with
+     `data-category` (`uiux` / `web`) and `data-date` (`YYYY-MM`). Each card
+     holds its note (`.pc-peek` button) and its window (`<dialog
+     class="thought-dialog">`).
+   - `#no-results`: empty state
+4. **What's New (`#updates`)**: `data-repo="mha-20/202340830-MahaAlsubaie-assignment4"`
+   names the repository to read. Three state boxes, one visible at a time:
+   `#updates-loading` (skeleton rows), `#updates-list` (an `<ol>` of commits),
+   `#updates-error` (message + *Try again*). Status line and a link to the full
+   history on GitHub.
+5. **Reading (`#articles`)**: topic buttons (`data-tag`), status line, and three
+   state boxes: `#articles-loading`, `#articles-grid`, `#articles-error`.
+6. **Contact (`#contact`)**: the smart form, with
+   `action="https://formspree.io/f/…" method="POST"`, a hidden spam trap
+   (`_gotcha`) and a fixed email subject (`_subject`). Each field has its own
+   error line (`*-field-error`) linked with `aria-describedby`. Below the form:
+   `#form-success` and `#form-error`.
+7. **Footer**: contact links (`.footer-links`) and copyright.
+Project cards and their thoughts are written in HTML, not generated by
+JavaScript, so the content is there even if the script fails. The scripts only
+show, hide and reorder them.
+ 
+## 4. CSS Organisation (`css/styles.css`)
+ 
+Top to bottom: design tokens (light + dark), reset and base, accessibility
+helpers, buttons, header, hero (folder stack, glow), greeting, about, filter /
+search / sort controls, empty state, project folder cards (+ thought notes and
+window, + mobile layout), articles, contact form (+ smart-form feedback), What's
+New, footer, detail pages, animations, responsive rules.
+ 
+### 4.1 Design tokens and themes
+ 
+- The palette is stored once as named variables: `--lavender #c6b9ff`,
+  `--orchid #ebcaff`, `--sky #c5f1ff`, `--lime #d9fc8d`, `--lemon #fffb7f`,
+  `--mist #d9e2f9`, `--note #fdf6d8` (new: soft cream for the notes), with
+  `--on-pastel #19090b` for text on any pastel.
+- **Dark mode only changes surfaces, text and glass.** The pastels (and the
+  notes) keep their colour and dark text in both themes.
+- `--accent #4b36b5` was chosen by measuring contrast: 8.4:1 on white and
+  4.7:1 on lavender (WCAG AA needs 4.5:1).
+- Section backgrounds alternate (About, What's New and Contact use
+  `--section-alt`) so each section is easy to tell apart.
+### 4.2 Glass buttons
+ 
+All main buttons, the active filter and the footer links use the same tokens
+(`--glass-bg`, `--glass-border`, `--glass-shine`, `--glass-text`): a
+see-through lavender tint, a thin bright border, an `inset` shadow for the
+shine line, and `backdrop-filter: blur(12px)` (with the `-webkit-` prefix for
+Safari).
+ 
+### 4.3 Project folder cards: one HTML, two layouts
+ 
+```
+article.folder-card  (.pc-lavender / .pc-lime sets --c)
+├── .pc-back     back of the folder + tab (::before)
+├── button.pc-peek          the note tucked into the folder (new)
+├── .pc-paper    the project image, like a paper inside
+├── .pc-front    glass flap
+│   ├── .pc-tab + .pc-curve   raised tab and its smooth inside curve
+│   ├── .pc-icon
+│   └── .pc-body              category · date, title, text, tags,
+│                             a.card-link ("View project")
+└── dialog.thought-dialog   the full note (new)
+```
+ 
+- **Wider than 700 px:** a glass folder. The flap's `margin-top` uses a
+  percentage, which CSS measures from the card's **width**:
+  `calc((100% - 40px) * 0.5625 + 22px - 14px)`. Since the paper is 16:9, this
+  always lands at the bottom of the paper. On hover the paper slides up 16 px.
+- **700 px and below:** the same elements become stacked pastel cards with a
+  raised tab.
+- **Stretched link:** a button can't go inside a link, so the card became an
+  `<article>`, and `.card-link::after` (an empty layer with `inset: 0`) makes
+  the folder's front clickable as before.
+- **Grid:** `repeat(auto-fit, minmax(min(340px, 100%), 1fr))`. `min()` keeps a
+  card from being wider than a small phone, and 340 px keeps two columns from
+  getting too narrow for the notes.
+### 4.4 "A thought behind this" (notes and window)
+ 
+**The note (`.pc-peek`)**
+ 
+- **Layering:** the note is placed after `.pc-back` and before `.pc-paper` in
+  the HTML. Positioned elements with no `z-index` are painted in HTML order,
+  so the paper covers the note and only its top edge shows.
+- **Hover:** when the card is hovered, the paper moves up 16 px and the note
+  moves up 20 px, so it stays visible. Hovering the note itself lifts it 30 px
+  and tilts it from 3° to 7°. The tilt is a custom property (`--note-tilt`),
+  so the rules only change the number, not the whole `transform`. A
+  "springy" `cubic-bezier(0.34, 1.56, 0.64, 1)` makes it overshoot slightly,
+  like paper.
+- **Phones:** the note sits at the card's top-right corner, sticking out above
+  the card, and the image (`z-index: 1`) covers the rest.
+**The window (`dialog.thought-dialog`)**
+ 
+- Opened with `showModal()`, so it sits in the browser's **top layer** above
+  everything, unaffected by the card's transforms.
+- `::backdrop` (the layer behind the window) is a light tint with
+  `backdrop-filter: blur(6px)`, so the site stays visible but out of focus.
+- Ruled lines: a `linear-gradient` repeated every 32 px, with the text's
+  `line-height` set to the same 32 px.
+- Opening animation: from small, lower and tilted (`scale(0.6)
+  rotate(-6deg)`) to its place, as if pulled out of the folder.
+### 4.5 What's New and the footer
+ 
+- The list sits in a small "window" with a lime `changelog` tab. Each row has a
+  coloured square (alternating lavender/lime) and its date on the right; on
+  phones the date moves under the message.
+- Loading rows use the same shimmer animation as the article placeholders.
+- Footer links reuse the glass pill style, with line icons (code brackets,
+  briefcase, envelope) drawn as inline SVG.
+## 5. JavaScript Architecture (`js/script.js`)
+ 
+One IIFE with `"use strict"`. Each feature is an `init` function that first
+looks up its elements and returns immediately if any are missing, so the same
+file is safe on `index.html` and both project pages.
+ 
+```
+initScrollReveal()  → fade/slide-in on scroll                   (all pages)
+initTheme()         → dark/light + localStorage                  (all pages)
+initSmoothScroll()  → smooth in-page anchor scrolling            (all pages)
+initGreeting()      → time-of-day greeting + saved name          (index)
+initProjectFilter() → filter + search + sort                     (index)
+initContactForm()   → smart form, sent through Formspree         (index)
+initArticles()      → DEV.to articles                            (index)
+initThoughts()      → note windows on the project folders        (index, new)
+initUpdates()       → latest commits from GitHub                 (index, new)
+```
+ 
+**Shared helpers**
+ 
+- `createSafeStorage(getArea)`: a **factory** returning `{ get, set, remove }`
+  with `try/catch` around every call, because browser storage can throw
+  (private browsing, blocked site data). Used for `storage` (localStorage) and
+  `sessionStore` (sessionStorage).
+- `createTimedCache(prefix, minutes)` (new): a second factory, built on
+  `sessionStore`. `write(id, data)` saves `{ savedAt, data }`; `read(id)`
+  returns the data only if it is an array and younger than `minutes`
+  (a **cache hit**), otherwise deletes it and returns `null` (a **miss**).
+  This is the same idea as a web cache with a TTL. Used by the articles
+  (10 minutes) and the updates (15 minutes).
+- `fetchJson(url, timeoutMs)` (new): `fetch` with an `AbortController` time
+  limit. `fetch` only rejects on network failure, so it also checks
+  `response.ok` and throws an error carrying `status` and `rateLimited`
+  (true for HTTP 429, or when GitHub's `x-ratelimit-remaining` header is `0`).
+  The timer is cleared in `finally`, on success or failure.
+- `replayAnimation(el, className)`: restarts a CSS animation (pop-in, shake).
+  It forces a reflow with `getBoundingClientRect()`, which works on every
+  element.
+- `validateName(value, emptyMessage)`: shared by the greeting and the form.
+Before Assignment 4, the cache and the fetch-with-timeout code were written
+inside the articles feature. Moving them out meant the new updates feature
+could reuse them instead of copying them.
+ 
+### 5.1 Scroll reveal, theme, smooth scroll
+ 
+Unchanged. An inline script adds class `js` to `<html>` so content is only
+hidden for the reveal when JavaScript runs. The theme is saved under
+`portfolio-theme`.
+ 
+### 5.2 Greeting
+ 
+Unchanged: time-of-day greeting, name validated with
+`/^[\p{L}\p{M}][\p{L}\p{M} '’-]*$/u` (letters in any language, so Arabic
+works), saved, and inserted with `textContent` inside `<bdi>`.
+ 
+### 5.3 Project explorer (filter + search + sort)
+ 
+Unchanged. State `{ category, query, sort }`; every change calls one
+`update()` that sorts (`grid.append(...sorted)` moves the cards), filters and
+searches, then updates the count and empty state. Dates are `"YYYY-MM"`
+strings, so comparing them as text gives date order. The sort is saved under
+`portfolio-project-sort`. The `<dialog>` inside each card moves with it.
+ 
+### 5.4 Smart contact form
+ 
+Validation is unchanged from Assignment 3:
+ 
+| Field | Rule | Message |
+|---|---|---|
+| Name | `validateName` (letters only, ≤ 30) | "Please enter your name." / letters-only / too long |
+| Email | trimmed, matches `/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/` | "Please enter your email…" / "…should look like name@example.com." |
+| Message | trimmed length ≥ 20 (max 500 via `maxlength`) | "Please write a message." / "…(N more to go)." |
+ 
+**Sending (new).** When every field passes, `sendMessage()` runs:
+ 
+```
+placeholder address? → "isn't connected yet"
+offline?             → offline message
+otherwise: "Sending…" → POST FormData to Formspree (10 s limit)
+     ↓ ok                                ↓ error / timeout
+reset form, "Thank you, <first name>!"   keep the text, show message + my email
+```
+ 
+- `new FormData(form)` collects every field by its `name`, including the
+  hidden `_gotcha` and `_subject`.
+- The header `Accept: application/json` makes Formspree answer with JSON
+  instead of sending the browser to its own thank-you page.
+- `data-sending` blocks double clicks; the button shows "Sending…" with
+  `aria-busy="true"`, and both are undone in `finally`.
+- The success and error boxes never show together.
+- **Spam trap:** `_gotcha` is a text field hidden from people (and from screen
+  readers with `aria-hidden`, and from the Tab key with `tabindex="-1"`). Bots
+  tend to fill every field; Formspree ignores messages where it is filled.
+- **Without JavaScript** the form still works: it posts to Formspree normally,
+  because `action` and `method` are real attributes.
+### 5.5 Programming articles (API)
+ 
+Unchanged behaviour (topic → cache → offline check → loading → fetch → cards
+or an error with *Try again*; 8-second limit; race protection with
+`latestRequest`; cards built with `createElement` + `textContent`). It now
+uses the shared `createTimedCache` and `fetchJson`.
+ 
+### 5.6 "A thought behind this" (`initThoughts`)
+ 
+For each `.pc-peek` button, `aria-controls` names its dialog.
+ 
+- **Open:** `dialog.showModal()`. The browser then gives three things for
+  free: Escape closes it, keyboard focus stays inside the window, and the
+  `::backdrop` layer exists. Focus goes to the close button (`autofocus`).
+- **Close:** the × button, Escape, or a click on the blurred area. A click on
+  the backdrop is reported as a click on the `<dialog>` itself, so the code
+  checks whether the click position is outside the dialog's box
+  (`getBoundingClientRect()`).
+- **Focus back:** on the dialog's `close` event, focus returns to the note
+  that opened it (`preventScroll` so the page doesn't jump).
+- **Fallbacks:** if the browser has no `showModal`, the note is hidden instead
+  of being a button that does nothing. With JavaScript off, CSS hides it
+  (`html:not(.js) .pc-peek`).
+### 5.7 What's New in My Folder? (`initUpdates`)
+ 
+```
+scroll near section → valid repo name? → fresh cache? → offline? → loading → GitHub
+                          ↓ no              ↓ yes        ↓ yes                ↓
+                     "not set up"       show rows    offline msg     rows / message
+```
+ 
+- **Request:** `GET https://api.github.com/repos/<owner>/<repo>/commits?per_page=10`.
+  It asks for 5 extra in case some are merge commits.
+- **Cleaning:** each commit keeps 3 fields (`message`, `date`, `url`). Only the
+  **first line** of the message is shown, so the `Assisted-by` line in the
+  commit body stays on GitHub. Commits starting with `Merge ` are skipped.
+  Then the list is cut to 5.
+- **Dates:** `timeAgo()` finds the largest unit that fits (year … minute) and
+  formats it with `Intl.RelativeTimeFormat("en", { numeric: "auto" })`, which
+  writes "yesterday" instead of "1 day ago". The exact date is in the `<time>`
+  element's `datetime` and `title`.
+- **Messages for each problem:**
+| Situation | How it is detected | Message | *Try again*? |
+|---|---|---|---|
+| Wrong `data-repo` | Regex `^[\w.-]+\/[\w.-]+$` fails | "The updates list isn't set up yet." | No |
+| Offline | `navigator.onLine` is false | "You're offline…" | Yes |
+| Too slow | `AbortError` after 8 s | "GitHub is taking too long…" | Yes |
+| GitHub's hourly limit | `rateLimited` (403/429 + header) | "GitHub needs a short break…" | Yes |
+| Repository not found | HTTP 404 | "I couldn't find this site's repository on GitHub." | No |
+| Repository has no commits | HTTP 409 | "Nothing new yet. Check back soon!" | No |
+| Any other failure | — | "GitHub didn't respond…" | Yes |
+ 
+- **Rate limit:** GitHub allows 60 requests an hour per visitor without a key.
+  The 15-minute cache and loading only near the section keep one visitor far
+  below that.
+- **Safety:** rows are built with `createElement` + `textContent`, so a commit
+  message can never run as HTML. Links use `rel="noopener noreferrer"`.
+## 6. Data and State
+ 
+| Storage | Key | Value | Purpose |
+|---|---|---|---|
+| localStorage | `portfolio-theme` | `light` / `dark` | Theme |
+| localStorage | `portfolio-visitor-name` | validated name | Greeting + form pre-fill |
+| localStorage | `portfolio-article-tag` | `javascript` / `css` / `webdev` / `ux` | Last article topic |
+| localStorage | `portfolio-project-sort` | `newest` / `oldest` / `az` | Last sort order |
+| sessionStorage | `portfolio-articles-<topic>` | `{ savedAt, data }` | 10-minute article cache |
+| sessionStorage | `portfolio-updates-<owner/repo>` | `{ savedAt, data }` | 15-minute updates cache |
+ 
+Every stored value is checked before use. Data leaves the browser only in
+three requests: articles from DEV.to, commits from GitHub (both read-only, no
+personal data), and the contact form to Formspree (only what the visitor
+typed and chose to send).
+ 
+## 7. Performance
+ 
+| Change | Effect |
 |---|---|
-| **API integration** | **Programming articles** from the free DEV.to API. Pick a topic (JavaScript, CSS, Web Dev, UX). Shows loading cards while fetching, and a friendly message with a *Try again* button if the API fails, times out (8 s), or the visitor is offline. |
-| **Complex logic** | **Project explorer:** category filter + live search + **sort** (newest, oldest, A–Z) all work together in one update step. |
-| **Complex logic** | **Smart contact form:** each field has its own rule and error message, a character counter, a *"Did you mean …gmail.com?"* fix for common email typos, and the button only unlocks when every field passes. |
-| **State management** | Remembers the theme, the visitor's name (also pre-fills the form), the chosen **article topic** and the chosen **project sort**. Articles are cached for 10 minutes per tab. |
-| **Performance** | Images converted to WebP (Seraj image: 100 KB PNG → 11 KB; GSR: 20 KB → 6 KB), lazy-loaded with fixed sizes (no layout jumps); articles only load when you scroll near them; unused files removed. **Lighthouse: 100 / 100 / 100 / 100** on mobile and desktop. |
-| **Design** | New palette (lavender, lime, sky, orchid, lemon), glass buttons, a folder stack in the hero, and project cards that look like folders on a laptop and stacked cards on a phone. |
-
-## Features Carried Over
-
-- Personalised greeting (time of day + saved name), with Arabic names supported
-- Dark / light mode, saved in `localStorage`
-- Scroll-reveal animations that respect *Reduce motion*
-- Two project detail pages (Seraj and GSR Hackathon)
-- Works without JavaScript (content stays visible; interactive controls are hidden)
-
-## How to Run Locally
-
-1. Clone or download this repository:
-   ```bash
-   git clone https://github.com/<your-username>/202340830-MahaAlsubaie-assignment3.git
-   ```
-2. Open the folder in VS Code and start the **Live Server** extension
-   (right-click `index.html` → *Open with Live Server*).
-3. The site opens at `http://127.0.0.1:5500/`.
-
-Opening `index.html` directly (double-click) also works for the rest of the
-site. Live Server is recommended because it is closest to how the site runs
-online, and some browsers block API requests from pages opened as files.
-
-**Requirements:** any current browser (Chrome, Edge, Firefox or Safari) and an
-internet connection for the articles. Nothing to install or build.
-
-### Trying the features
-
-- **Articles:** scroll to *Reading* and pick a topic. Reload: your topic is
-  remembered. To see the error message, open DevTools → Network → *Offline*,
-  then pick a different topic.
-- **Project explorer:** click *UI/UX* or *Web*, type `figma` or `wordpress` in
-  the search box, and change *Sort*. Type `zzz` to see the empty state.
-- **Smart form:** type `Maha123` as the name, `you@gmial.com` as the email, or a
-  very short message, and watch the messages. Press *Send Message* early to see
-  every problem at once.
-- **Greeting:** type your name and press *Say hi*. It is remembered and
-  pre-filled in the contact form.
-- **Theme:** use the 🌙 / ☀️ button. Everything has a dark version.
-- **Phone layout:** resize the window below 700 px. The project folders turn
-  into stacked cards.
-
-## Folder Structure
-
-```
-202340830-MahaAlsubaie-assignment3/
-├── README.md
-├── index.html
-├── css/
-│   └── styles.css
-├── js/
-│   └── script.js
-├── assets/
-│   └── images/
-│       ├── favicon.svg
-│       ├── seraj.webp
-│       └── gsr-hackathon.webp
-├── projects/
-│   ├── seraj.html
-│   └── gsr-hackathon.html
-├── docs/
-│   ├── ai-usage-report.md
-│   └── technical-documentation.md
-└── .gitignore
-```
-
-## Technical Documentation
-
-How each feature works, the design decisions behind it, and the testing are in
-[`docs/technical-documentation.md`](docs/technical-documentation.md).
-
-## AI Usage Summary
-
-I used **Claude** (Anthropic, Claude Opus 5.5) throughout this assignment: to
-plan features, generate and refactor code, explain it to me (in Arabic when I
-needed it), compare design options as screenshots before choosing, find and fix
-bugs, run browser tests and Lighthouse, and draft this documentation. I chose
-between the options, rejected designs I did not like, and supplied my own
-colour palette and project images.
-
-The usage log, what I changed, how I verified it, and my declaration are in
-[`docs/ai-usage-report.md`](docs/ai-usage-report.md). The full conversation and
-the unedited AI output are submitted separately in the AI Evidence ZIP on
-Blackboard, not in this repository.
+| Project images in WebP at their real size (Assignment 3) | Seraj 100 KB → 11 KB, GSR 20 KB → 6 KB |
+| `width` / `height` on every image, `aspect-ratio` boxes | No layout shift |
+| `loading="lazy"` + `decoding="async"` | Off-screen images don't delay the page |
+| Articles **and updates** fetched only near their section | No API call on page load |
+| Article (10 min) and update (15 min) caches | Reloading or switching back needs no network |
+| Shared `createTimedCache` / `fetchJson` | No duplicated code for the second API |
+| No new images or libraries in Assignment 4 | Icons are a few lines of inline SVG; the note window uses the browser's own `<dialog>` |
+ 
+**Lighthouse** (Assignment 3, local server, headless Chromium):
+ 
+| | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| Mobile | 100 | 100 | 100 | 100 |
+| Desktop | 100 | 100 | 100 | 100 |
+ 
+The Assignment 4 result on the live site will be added after it is measured
+(Chrome DevTools → Lighthouse).
+ 
+## 8. Accessibility
+ 
+- Every input has a label; errors are linked with `aria-describedby` and
+  `aria-invalid`; counters, status lines and results are polite live regions;
+  the form error uses `role="alert"`.
+- Filter and topic buttons use `aria-pressed`; the locked button uses
+  `aria-disabled`; "Sending…" sets `aria-busy`.
+- **Notes:** each note is a real `<button>` with a full name
+  ("Read a thought behind Seraj"), `aria-haspopup="dialog"` and
+  `aria-controls`. The window is labelled by its title
+  (`aria-labelledby`), keeps focus inside while open, closes with Escape, and
+  returns focus to the note.
+- The stretched card link and the notes are separate, so the keyboard reaches
+  both: Tab to the note, Tab to *View project*.
+- Visible `:focus-visible` ring on everything, including footer links and the
+  close button.
+- Decorative shapes and icons are `aria-hidden`.
+- `prefers-reduced-motion` turns off the animations.
+## 9. Responsive Design
+ 
+| Width | Change |
+|---|---|
+| > 1300 px | Hero folder stack shown beside the text |
+| ≤ 1300 px | Folder stack hidden |
+| ≤ 860 px | Smaller hero title, less section padding |
+| < 770 px | Project grid becomes one column (two cards of at least 340 px no longer fit) |
+| ≤ 700 px | Project folders become stacked cards; the note peeks above the card's corner |
+| ≤ 600 px | Header: logo + theme button on one row, links on a second row that scrolls sideways if needed; update rows stack the date under the message; centred section titles |
+ 
+Checked at 320, 375, 414, 720, 900, 1280 px and wider: no horizontal scrolling.
+The header on phones went from 158 px to 96 px.
+ 
+## 10. Project Detail Pages
+ 
+`projects/seraj.html` and `projects/gsr-hackathon.html` share the stylesheet
+and script. Updated in Assignment 4: *Updates* link in the navigation, the
+new footer with contact links, and tidied whitespace.
+ 
+## 11. Testing
+ 
+**Automated browser tests** (Playwright + Chromium). The scripts are not part of
+the repository; they are in the AI evidence ZIP. The test environment could
+not reach GitHub, DEV.to or Formspree, so their answers were **simulated**
+(intercepted requests returning fake data or errors). The real services were
+then checked by hand on the live site.
+ 
+| Script | Checks | What it covers |
+|---|---|---|
+| `a4_test.py` | 28 | **Notes:** closed at start, open on click without leaving the page, focus on × , Escape closes and returns focus, backdrop click closes, click inside stays open, × closes, phone tap, dark mode. **Cards:** click still opens the project page; search and sort still work. **What's New:** 5 rows, merge commits skipped, first line only, "yesterday", status line, cache on reload (no second request), rate limit / 404 / 409 / network failure messages, *Try again* recovers. **Other:** articles still render, no horizontal scroll at 375 px, no-JS page readable with notes hidden, no JavaScript errors |
+| `form_test.py` | 11 | Sent → thank-you by first name and form cleared; request contains the fields, `_subject` and `_gotcha`; server error → message with email link and text kept; network failure; button restored; retry works and hides the error; invalid email never sent; placeholder address → honest message |
+| Version check | 8 versions | Each of the 8 step versions of the site loads with no JavaScript errors |
+ 
+Assignment 3's 68 tests (articles, cache, forms, sort) covered the features
+that did not change.
+ 
+**Manual checks on the live site:**
+ 
+- [x] Contact form: real message received in my email through Formspree
+- [x] Site published and loading on GitHub Pages
+- [ ] What's New shows my real commits
+- [ ] Chrome (desktop): every feature
+- [ ] Safari / iPhone: notes, window blur, stacked cards, form
+- [ ] Firefox: notes, window, updates, form
+- [ ] DevTools → Offline: updates and articles show their messages
+## 12. Bugs Found and Fixed
+ 
+Assignment 3's bugs (1–10) are in that assignment's documentation. New in
+Assignment 4:
+ 
+| # | Problem | Cause | Fix |
+|---|---|---|---|
+| 11 | The contact form said "Your message has been received" but sent nothing | Sending was only simulated | Real sending through Formspree, with error messages |
+| 12 | The name box allowed 40 characters, but the code rejected more than 30 | `maxlength` and the JavaScript limit didn't match | `maxlength="30"` |
+| 13 | Cards wider than the screen at 320 px (horizontal scroll) | `minmax(300px, 1fr)`: 300 px is wider than a 320 px screen minus padding | `minmax(min(340px, 100%), 1fr)` |
+| 14 | Phone header 158 px tall, "What's New" broke onto two lines | Five links wrapping around the logo and theme button | Shorter label (*Updates*); links on their own row that scrolls sideways |
+| 15 | The note's text "a thought" was invisible | Buttons centre their content vertically, so the text sat in the middle, behind the paper | `display: flex; align-items: flex-start` on the note |
+| 16 | The × button in the window couldn't be clicked | The label above it has `opacity`, which puts it on its own layer, painted above the button | `z-index: 1` on the × button |
+| 17 | On phones the note was shifted down and right, over the title | `position: relative` kept the laptop layout's `top` / `left` / `right`, which then moved it | `inset: auto` in the phone layout |
+| 18 | The full thought didn't fit in narrow cards | Two columns at ~720 px made the image area too small | Wider minimum card (340 px) and the window design, which has room for any length |
+ 
+## 13. Known Limitations
+ 
+- **Formspree free plan:** a monthly limit on messages; enough for a portfolio.
+- **GitHub API without a key:** 60 requests an hour per visitor. The cache
+  makes this hard to reach, and the site explains when it happens.
+- **What's New shows commit messages as written**, so they need to be clear
+  and in English.
+- The note window needs `<dialog>` (Chrome, Edge, Firefox, Safari 15.4+).
+  Older browsers hide the note instead.
+- Two projects only: the explorer is built to scale (add a card with
+  `data-category`, `data-date`, `.card-tags`, a note and a dialog).
+- The project images are 378 × 239 px; on high-density screens they look
+  slightly soft. A 2× export would fix this.
+ 
