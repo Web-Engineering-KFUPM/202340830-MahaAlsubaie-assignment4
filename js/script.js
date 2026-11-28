@@ -62,8 +62,66 @@
   // greeting pop-in and the error shake).
   function replayAnimation(element, className) {
     element.classList.remove(className);
-    void element.offsetWidth; // force a reflow so the browser restarts the animation
+    void element.getBoundingClientRect(); // force a reflow so the browser restarts the animation (also works on SVG)
     element.classList.add(className);
+  }
+
+  // A small cache in sessionStorage. Same idea as a web/proxy cache in
+  // networking: keep a copy with a timestamp, and treat it as valid only
+  // for a limited time (like a TTL). Used by the articles and the updates.
+  function createTimedCache(prefix, minutes) {
+    const keyFor = (id) => `${prefix}-${id}`;
+
+    return {
+      // Returns the saved data (cache HIT) or null (cache MISS).
+      read(id) {
+        const raw = sessionStore.get(keyFor(id));
+        if (!raw) return null; // nothing saved yet
+
+        try {
+          const { savedAt, data } = JSON.parse(raw);
+          const ageInMinutes = (Date.now() - savedAt) / 60000;
+          if (Array.isArray(data) && ageInMinutes < minutes) {
+            return data; // fresh and valid
+          }
+        } catch {
+          /* damaged data: treated as a miss below */
+        }
+
+        sessionStore.remove(keyFor(id)); // expired or damaged: clean it up
+        return null;
+      },
+
+      write(id, data) {
+        // Storage only holds text, so the object is turned into a JSON string.
+        sessionStore.set(keyFor(id), JSON.stringify({ savedAt: Date.now(), data }));
+      },
+    };
+  }
+
+  // Fetches JSON with a time limit. On a bad HTTP status it throws an error
+  // that carries the status, so each section can show the right message.
+  async function fetchJson(url, timeoutMs) {
+    // AbortController lets us cancel the request if it takes too long.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      const response = await fetch(url, { signal: controller.signal });
+
+      // fetch() only rejects on network failure, so check the HTTP status too.
+      if (!response.ok) {
+        const error = new Error(`HTTP ${response.status}`);
+        error.status = response.status;
+        // GitHub answers 403 (or 429) with "remaining: 0" when its hourly limit is used up.
+        error.rateLimited =
+          response.status === 429 || response.headers.get("x-ratelimit-remaining") === "0";
+        throw error;
+      }
+      return await response.json();
+    } finally {
+      clearTimeout(timer); // always stop the timer, success or failure
+    }
   }
 
   /* ---------------------------------------------------------
@@ -656,67 +714,23 @@
   const ARTICLE_TIMEOUT_MS = 8000;                  // give up after 8 seconds
 
   // --- 7a. Session cache: avoids calling the API again for the same topic ---
-  // Same idea as a web/proxy cache in networking: keep a copy with a
-  // timestamp, and treat it as valid only for a limited time (like a TTL).
-  const articleCache = {
-    keyFor(tag) {
-      return `portfolio-articles-${tag}`;
-    },
-
-    // Returns the saved articles (cache HIT) or null (cache MISS).
-    read(tag) {
-      const key = this.keyFor(tag);
-      const raw = sessionStore.get(key);
-      if (!raw) return null; // nothing saved yet
-
-      try {
-        const { savedAt, articles } = JSON.parse(raw);
-        const ageInMinutes = (Date.now() - savedAt) / 60000;
-        if (Array.isArray(articles) && ageInMinutes < ARTICLE_CACHE_MINUTES) {
-          return articles; // fresh and valid
-        }
-      } catch {
-        /* damaged data: treated as a miss below */
-      }
-
-      sessionStore.remove(key); // expired or damaged: clean it up
-      return null;
-    },
-
-    write(tag, articles) {
-      // Storage only holds text, so the object is turned into a JSON string.
-      sessionStore.set(this.keyFor(tag), JSON.stringify({ savedAt: Date.now(), articles }));
-    },
-  };
+  const articleCache = createTimedCache("portfolio-articles", ARTICLE_CACHE_MINUTES);
 
   // --- 7b. Fetch from the API and keep only the fields we use ---
   async function fetchArticles(tag) {
-    // AbortController lets us cancel the request if it takes too long.
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), ARTICLE_TIMEOUT_MS);
+    const url = `https://dev.to/api/articles?tag=${encodeURIComponent(tag)}&per_page=${ARTICLE_COUNT}`;
+    const data = await fetchJson(url, ARTICLE_TIMEOUT_MS);
+    if (!Array.isArray(data)) throw new Error("Unexpected response format");
 
-    try {
-      const url = `https://dev.to/api/articles?tag=${encodeURIComponent(tag)}&per_page=${ARTICLE_COUNT}`;
-      const response = await fetch(url, { signal: controller.signal });
-
-      // fetch() only rejects on network failure, so check the HTTP status too.
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-      const data = await response.json();
-      if (!Array.isArray(data)) throw new Error("Unexpected response format");
-
-      return data.map((item) => ({
-        title: item.title,
-        description: item.description || "",
-        url: item.url,
-        image: item.cover_image || item.social_image || "",
-        minutes: item.reading_time_minutes || 1,
-        date: item.readable_publish_date || "",
-        author: item.user?.name || "DEV community",
-      }));
-    } finally {
-      clearTimeout(timer); // always stop the timer, success or failure
-    }
+    return data.map((item) => ({
+      title: item.title,
+      description: item.description || "",
+      url: item.url,
+      image: item.cover_image || item.social_image || "",
+      minutes: item.reading_time_minutes || 1,
+      date: item.readable_publish_date || "",
+      author: item.user?.name || "DEV community",
+    }));
   }
 
   // --- 7c. Build one card with DOM methods ---
