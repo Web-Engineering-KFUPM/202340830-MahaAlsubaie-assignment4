@@ -125,7 +125,8 @@ ul {
 
 /* Every other section gets a soft tinted background, so the page has rhythm */
 .about,
-.articles {
+.updates,
+.contact {
   background: var(--section-alt);
 }
 
@@ -1378,6 +1379,134 @@ html:not(.js) .pc-peek {
   background: var(--lime);
   color: var(--on-pastel);
   font-weight: 600;
+}
+
+/* ---------- What's new (GitHub updates) ---------- */
+.updates-intro {
+  max-width: 620px;
+  margin: 0 auto 28px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* A small "window" that looks like an open file in my folder */
+.updates-window {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.updates-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.updates-file {
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 4px 12px 4px 10px;
+  border-radius: 10px 10px 4px 4px;
+  background: var(--lime);
+  color: var(--on-pastel);
+}
+
+.updates-status {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.updates-list {
+  list-style: none;
+  padding: 8px 0;
+}
+
+.update-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 22px;
+  transition: background-color 0.2s ease;
+}
+
+.update-link:hover,
+.update-link:focus-visible {
+  background: var(--section-alt);
+  outline: none;
+}
+
+/* A coloured dot before each update, like a file icon */
+.update-message {
+  position: relative;
+  padding-left: 22px;
+  font-weight: 600;
+}
+
+.update-message::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--lavender);
+}
+
+.update-row:nth-child(even) .update-message::before {
+  background: var(--lime);
+}
+
+.update-time {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.update-row.skeleton {
+  height: 22px;
+  margin: 14px 22px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--section-alt) 25%, var(--border-soft) 50%, var(--section-alt) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite; /* same shimmer as the article placeholders */
+}
+
+.updates-error {
+  padding: 24px 22px;
+  text-align: center;
+}
+
+.updates-error .btn {
+  margin-top: 12px;
+}
+
+.updates-repo-link {
+  display: block;
+  padding: 14px 22px;
+  border-top: 1px solid var(--border-soft);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .update-link {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .update-time {
+    padding-left: 22px;
+  }
 }
 
 /* ---------- Footer ---------- */

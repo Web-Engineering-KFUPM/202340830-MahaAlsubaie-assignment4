@@ -23,6 +23,7 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#updates">Updates</a></li>
           <li><a href="#articles">Reading</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -262,6 +263,50 @@
           <p id="no-results-detail" class="empty-text">Try a different keyword, or clear the filters to see everything.</p>
           <button type="button" id="clear-filters" class="btn btn-primary btn-small">Clear filters</button>
         </div>
+      </div>
+    </section>
+
+    <!-- ===================== WHAT'S NEW SECTION (GitHub API) ===================== -->
+    <!-- Filled in by initUpdates() in js/script.js: it reads the latest commits
+         of this site's own GitHub repository, so the list updates itself every
+         time I push a change. data-repo = "username/repository". -->
+    <section id="updates" class="updates section" data-repo="mha-20/202340830-MahaAlsubaie-assignment4">
+      <div class="container">
+        <p class="section-label reveal">— fresh in my folder —</p>
+        <h2 class="section-title reveal" style="--reveal-delay: 80ms">What's New in My Folder?</h2>
+        <p class="updates-intro reveal" style="--reveal-delay: 120ms">
+          This site keeps growing with me. Every change I push to GitHub shows up here automatically.
+        </p>
+
+        <div class="updates-window reveal" style="--reveal-delay: 160ms">
+          <div class="updates-bar">
+            <span class="updates-file" aria-hidden="true">changelog</span>
+            <p id="updates-status" class="updates-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <!-- 1) Loading state -->
+          <ul id="updates-loading" class="updates-list" aria-hidden="true" hidden>
+            <li class="update-row skeleton"></li>
+            <li class="update-row skeleton"></li>
+            <li class="update-row skeleton"></li>
+          </ul>
+
+          <!-- 2) Success state: one row per commit, inserted by JavaScript -->
+          <ol id="updates-list" class="updates-list"></ol>
+
+          <!-- 3) Error state -->
+          <div id="updates-error" class="updates-error" hidden>
+            <p id="updates-error-text" class="empty-text">Couldn't load the latest updates.</p>
+            <button type="button" id="updates-retry" class="btn btn-primary btn-small">Try again</button>
+          </div>
+
+          <a id="updates-repo-link" class="updates-repo-link" href="https://github.com/mha-20/202340830-MahaAlsubaie-assignment4"
+             target="_blank" rel="noopener noreferrer">See the full history on GitHub <span aria-hidden="true">→</span></a>
+        </div>
+
+        <noscript>
+          <p class="empty-text">Turn on JavaScript to see the latest updates.</p>
+        </noscript>
       </div>
     </section>
 

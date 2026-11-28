@@ -930,6 +930,165 @@
   }
 
   /* ---------------------------------------------------------
+     9. What's new in my folder (GitHub API)
+        Reads the latest commits of this site's repository, so the
+        list updates itself every time I push a change.
+        Flow: cache -> offline check -> fetch -> rows or a message.
+     --------------------------------------------------------- */
+  const UPDATES_COUNT = 5;          // how many updates to show
+  const UPDATES_CACHE_MINUTES = 15; // GitHub allows 60 requests an hour without a key
+  const UPDATES_TIMEOUT_MS = 8000;
+
+  const updatesCache = createTimedCache("portfolio-updates", UPDATES_CACHE_MINUTES);
+
+  // "2 days ago", "yesterday", "3 weeks ago"... in the visitor's words.
+  function timeAgo(date, now = new Date()) {
+    const seconds = Math.round((date - now) / 1000); // negative = in the past
+    const units = [
+      ["year", 31536000],
+      ["month", 2592000],
+      ["week", 604800],
+      ["day", 86400],
+      ["hour", 3600],
+      ["minute", 60],
+    ];
+    const formatter = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+
+    for (const [unit, size] of units) {
+      if (Math.abs(seconds) >= size) return formatter.format(Math.round(seconds / size), unit);
+    }
+    return "just now";
+  }
+
+  // Keeps only what the list needs, and skips automatic "Merge ..." commits.
+  async function fetchUpdates(repo) {
+    // Ask for a few extra in case some are merge commits.
+    const url = `https://api.github.com/repos/${repo}/commits?per_page=${UPDATES_COUNT + 5}`;
+    const data = await fetchJson(url, UPDATES_TIMEOUT_MS);
+    if (!Array.isArray(data)) throw new Error("Unexpected response format");
+
+    return data
+      .map((item) => ({
+        // Only the first line: the details and the "Assisted-by" line stay on GitHub.
+        message: (item.commit?.message || "").split("\n")[0].trim(),
+        date: item.commit?.author?.date || "",
+        url: item.html_url || "",
+      }))
+      .filter((update) => update.message && update.date && !update.message.startsWith("Merge "))
+      .slice(0, UPDATES_COUNT);
+  }
+
+  function createUpdateRow(update) {
+    const row = createElement("li", "update-row");
+    const link = createElement("a", "update-link");
+    link.href = update.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const date = new Date(update.date);
+    const time = createElement("time", "update-time", timeAgo(date));
+    time.dateTime = update.date;
+    time.title = date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+    link.append(createElement("span", "update-message", update.message), time);
+    row.append(link);
+    return row;
+  }
+
+  function initUpdates() {
+    const section = document.getElementById("updates");
+    const list = document.getElementById("updates-list");
+    if (!section || !list) return; // not on this page
+
+    const repo = section.dataset.repo || "";
+    const loading = document.getElementById("updates-loading");
+    const errorBox = document.getElementById("updates-error");
+    const errorText = document.getElementById("updates-error-text");
+    const retryBtn = document.getElementById("updates-retry");
+    const status = document.getElementById("updates-status");
+
+    function showState(state) {
+      loading.hidden = state !== "loading";
+      list.hidden = state !== "ready";
+      errorBox.hidden = state !== "error";
+    }
+
+    function showError(message, canRetry) {
+      errorText.textContent = message;
+      retryBtn.hidden = !canRetry;
+      status.textContent = "";
+      showState("error");
+    }
+
+    function render(updates) {
+      if (updates.length === 0) {
+        showError("Nothing new yet. Check back soon!", false);
+        return;
+      }
+      list.replaceChildren(...updates.map(createUpdateRow));
+      status.textContent = `Last updated ${timeAgo(new Date(updates[0].date))}`;
+      showState("ready");
+    }
+
+    async function load() {
+      // A wrong repo name in the HTML would only ever fail, so check it first.
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+        showError("The updates list isn't set up yet.", false);
+        return;
+      }
+
+      const cached = updatesCache.read(repo);
+      if (cached) {
+        render(cached);
+        return;
+      }
+
+      if (!navigator.onLine) {
+        showError("You're offline. Connect to the internet, then press Try again.", true);
+        return;
+      }
+
+      showState("loading");
+      status.textContent = "Checking GitHub…";
+
+      try {
+        const updates = await fetchUpdates(repo);
+        updatesCache.write(repo, updates);
+        render(updates);
+      } catch (error) {
+        if (error.status === 409) {
+          // GitHub answers 409 when the repository has no commits yet.
+          showError("Nothing new yet. Check back soon!", false);
+          return;
+        }
+        let message = "GitHub didn't respond. Check your connection and try again.";
+        if (error.name === "AbortError") message = "GitHub is taking too long to answer. Please try again.";
+        else if (error.rateLimited) message = "GitHub needs a short break (too many visits this hour). Please try again later.";
+        else if (error.status === 404) message = "I couldn't find this site's repository on GitHub.";
+        showError(message, error.status !== 404);
+      }
+    }
+
+    retryBtn.addEventListener("click", load);
+
+    // Performance: only call GitHub when the visitor scrolls near the section.
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          if (entries[0].isIntersecting) {
+            obs.disconnect();
+            load();
+          }
+        },
+        { rootMargin: "300px" }
+      );
+      observer.observe(section);
+    } else {
+      load();
+    }
+  }
+
+  /* ---------------------------------------------------------
      Start everything
      --------------------------------------------------------- */
   initScrollReveal();
@@ -940,4 +1099,5 @@
   initContactForm();
   initArticles();
   initThoughts();
+  initUpdates();
 })();
