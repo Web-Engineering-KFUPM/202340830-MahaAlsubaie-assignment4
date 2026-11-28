@@ -1,134 +1,154 @@
 # AI Usage Report
-
-**Project:** 202340830-MahaAlsubaie-assignment3
+ 
+**Project:** 202340830-MahaAlsubaie-assignment4
 **Author:** Maha Alsubaie (202340830)
-
+ 
 ## 1. Tools Used & Use Cases
-
+ 
 | Tool | Model | How I used it |
 |---|---|---|
-| Claude (Anthropic) | Claude Opus 5.5 | Reviewing my plan against the assignment, generating and refactoring code, explaining code (in Arabic when I needed it), showing design options as screenshots before I chose, finding and fixing bugs, browser tests, Lighthouse, and drafting this documentation |
-
-
+| Claude (Anthropic) | Claude Opus 5.5 | Reviewing my Assignment 3 code against the Assignment 4 brief, brainstorming and building the new features, explaining code (in Arabic), testing in a browser, helping with Git, GitHub Pages and Formspree, and drafting the documentation |
+ 
 How I used it, by type of work:
-
-- **Planning:** I wrote my own feature plan (API articles, project explorer,
-  smart form, LocalStorage, performance). Claude checked it against my real
-  Assignment 2 code and the brief, and pointed out what was already done, what
-  was missing (sorting, a real custom form check, a timer) and problems in my
-  repo (README file name with a trailing space, empty `.gitignore`).
-- **Code generation:** the articles feature, the cache, the smart form, the
-  sort, and the CSS for the new cards, buttons and palette.
-- **Design suggestions:** for every visual change Claude rendered 2–3 options
-  on my real page so I could compare and choose (hero folders, dark-mode
-  colours, glass buttons, project cards).
-- **Explanations:** step-by-step explanations of each code block, including
-  connecting the cache to what I learned about web caching and TTL in my
-  networking course.
-- **Debugging and testing:** browser tests after every change; 10 bugs found
-  and fixed (listed in `technical-documentation.md`, section 12).
+ 
+- **Code review:** I uploaded my Assignment 3 project. Claude compared it with
+  the brief and listed what to fix: the contact form said "received" without
+  sending anything, the name limit didn't match the code, uneven
+  indentation, no footer links, and no live deployment.
+- **Brainstorming:** Claude suggested ideas for the innovation part. I rejected
+  most of them and proposed my own three ideas, then picked two after
+  discussing them (see section 2).
+- **Code generation:** the thought notes and their window, the *What's New*
+  section (GitHub API), the shared cache and fetch helpers, the footer links,
+  the Formspree connection and the phone layout fixes.
+- **Design:** I described how the notes should look and move; Claude built it
+  and showed me screenshots.
+- **Explanations:** what each part does and why, in Arabic, including the
+  `<dialog>` element, the GitHub rate limit and the spam trap.
+- **Debugging and testing:** automated browser tests after every change; 8 new
+  bugs found and fixed (listed in `technical-documentation.md`, section 12).
+- **Setup help:** step-by-step guidance for Formspree, Git commits and
+  GitHub Pages.
 - **Documentation:** first drafts of `README.md`, `technical-documentation.md`
   and this report.
-
 ## 2. My Decisions and Modifications
-
+ 
 These were my choices, not the AI's defaults:
-
+ 
 | Step | What the AI offered | What I decided |
 |---|---|---|
-| Features | Five feature ideas, including a "tools" section | Kept API, explorer, smart form, state and performance; **dropped** the tools idea after thinking about it |
-| Cache code | Offered to remove the cache if it was too complex for me | Kept it, asked to understand it and to **improve its quality** (led to the storage factory) |
-| Hero decoration | 3 options | Chose the **stacked folders** with ideas / projects / progress |
-| Dark-mode folders | First version looked muddy to me | **Rejected it**, chose option 1 of 3 new options |
-| Buttons | Suggested gradient tinted glass | Asked for a **glass effect**, then asked for **no gradient** and the same style on **filter buttons** for consistency |
-| Project cards | Two layouts (folder / stacked list) | My idea: **folder on laptop, stacked cards on phone** |
-| Colours | — | **I supplied the colour palette** |
-| Images | Striped placeholder images | **I supplied my own project images** (twice) |
-| Evidence | — | Planned to keep only the last artifact; after Claude pointed to the brief, I am submitting **all** of them |
-
-
-
+| Innovation idea | Arabic/English switch | **Rejected it**: it didn't feel innovative to me |
+| Innovation idea | A "pin maker" where visitors design a pin | First asked that crafts be shown only as a **hobby, not as my business** (which I haven't launched); then **dropped the whole idea** |
+| Innovation idea | — | **My own three ideas:** "A thought behind this", "Pick a folder for me" and "What's New in My Folder?" |
+| Choosing | Kept "Thought", postponed "Pick a folder" (only 2 projects), suggested reading *What's New* from GitHub automatically | Chose **"Thought" + What's New linked to GitHub**, and dropped the pin maker |
+| The thoughts | — | **I wrote the thought behind each project myself** (in Arabic); Claude only translated them |
+| Note design | A bright yellow note shown inside the card by a button | **Rejected it.** My design: a **softer pastel** note, only its **edge peeking** out of the folder, **lifting and tilting on hover**, and opening **like a window over a blurred page** on click |
+| Footer | — | Chose GitHub, LinkedIn and email, and supplied my links |
+| Contact form | Formspree or just changing the message | Chose **Formspree** so messages really arrive; created the account and form myself |
+| Commits | A ready-made repository with 8 commits | **Rejected it: I made the commits myself** from step folders, and reviewed each change |
+ 
 ## 3. Benefits & Challenges
+ 
+AI helped me save time when implementing new features and turning my ideas into working code. It also helped me understand unfamiliar code through explanations in Arabic and guided me through technical tasks step by step.
 
-Using AI made the process faster because it helped me generate code and explore different implementation options. However, it was sometimes difficult to follow large amounts of new code and decide which suggestions were actually suitable for my project. Some outputs also needed adjustments because they did not work as expected the first time. I had to review the code, test the features myself, and make sure everything worked correctly and matched the assignment requirements.
+However, I faced several challenges during the assignment. Managing Git commits and organizing different project versions was difficult, especially when I wanted to review each feature separately. Setting up Formspree and deploying the website using GitHub Pages also required several steps and troubleshooting.
 
+Another challenge was reviewing AI-generated changes. I had to check how each change affected the existing project, make sure it matched my design decisions, and fix issues before accepting it. This taught me that using AI does not remove the need to review and understand the code.
+ 
 ## 4. Learning Outcomes
+ 
+Through this assignment, I learned how to use Git commits to organize code changes and keep track of previous versions. I also learned how to connect a contact form to Formspree and configure it to receive real messages by email.
 
-I learned how to fetch data from an API and display it on the website. I also learned how to organize code and reduce repetition by reusing functions. Another thing I learned was how to fix CSS issues and adjust the layout to make the website look better. I also gained experience in handling errors and checking data before using it. Finally, I learned some ways to improve website performance and make pages load faster.
+I gained practical experience deploying a website using GitHub Pages. Another important lesson was learning how to review AI-generated code, test changes before accepting them, and make sure new features do not break existing functionality.
 
-## 5. Responsible Use
+Overall, I learned that using AI effectively requires understanding, reviewing, and verifying the generated code rather than accepting it without checking.
+ 
+## 5. Responsible Use & Verification
+ 
+**Reviewing AI output:** I checked every feature in the browser before
+accepting it, rejected the ideas and designs that didn't fit me (section 2),
+and asked for changes until the notes matched what I had in mind. I made the
+commits myself, which let me see what changed in each step with `git diff`.
+ 
+**Automated checks (run by Claude in the session):** 28 browser checks for the
+site (notes, window, What's New, cards, articles, phones, no JavaScript) and
+11 for the contact form, with GitHub, DEV.to and Formspree simulated. All
+passed after every change. Each of the 8 step versions was also checked for
+JavaScript errors.
+ 
+**My own checks on the live site:**
+ 
+- Sent a real message through the contact form and received it by email
+- Published the site on GitHub Pages and opened it
+- Opened the live website on GitHub Pages and verified that it loaded correctly.
+- Tested the navigation and footer links to make sure they opened the correct pages and destinations.
+- Checked the project cards and their links to confirm they opened the intended project pages.
+- Tested the website on my phone to check its mobile layout and responsiveness.
 
-**Manual testing:** I personally tested the real articles and website functionality in Chrome, Firefox, and Safari. I also tested the website on my phone to verify responsiveness and usability across different screen sizes.
-
-**Verified:** Claude assisted in creating and running 68 automated browser checks (5 test scripts) and Lighthouse tests, achieving scores of 100 / 100 / 100 / 100. I personally tested the real articles and website functionality using Chrome, Firefox, and Safari, and checked the website on my phone to verify responsiveness and usability. All automated tests were re-run after every change.
-
-
+**Originality and integrity:** the ideas for the innovation features, the
+thoughts behind the projects, the colours and the final design decisions are
+mine. Commits with AI-assisted code carry an `Assisted-by: Claude (Opus 5.5)`
+line.
+ 
 ## 6. Usage Log
-
+ 
 | ID | Tool (model) | Date | Purpose | Files affected | What I changed and how I verified it |
 |----|--------------|------|---------|----------------|--------------------------------------|
-| C01 | Claude (Opus 5.5) | 2026-11-21 | Whole assignment: plan review, all features (A01–A14 below), explanations in Arabic, design options, debugging, tests, Lighthouse, documentation drafts, help with Git and the evidence ZIP | all files in the repo | Chose between options and rejected some (section 2); verified with screenshots, 68 automated checks and Lighthouse in the session. Personally tested the real articles and website functionality using Chrome, and Safari. Also tested the website on  phone view to verify responsive design and usability across screen sizes.
-| A01 | Claude (Opus 5.5) | 2026-11-21 | Repo clean-up, `--error` fix, DEV.to articles section | `index.html`, `css/styles.css`, `js/script.js`, `.gitignore`, `README.md` | Read the step-by-step explanation; 22 checks passed |
-| A02 | Claude (Opus 5.5) | 2026-11-21 | Storage factory + `articleCache` (my request: understand it and raise quality) | `js/script.js` | 8 cache checks (expired, damaged, blocked storage) |
-| A03 | Claude (Opus 5.5) | 2026-11-21 | Hero folder stack (my choice of 3), label alignment, overlap fix | `index.html`, `css/styles.css` | Measured gap to text at 7 screen widths |
-| A04 | Claude (Opus 5.5) | 2026-11-21 | Dark-mode folder colours (I rejected the first version) | `css/styles.css` | Screenshots in both themes |
-| A05 | Claude (Opus 5.5) | 2026-11-21 | Glass buttons + hero glow (my idea, option 3 of 3) | `css/styles.css` | Focus ring with Tab key, contrast, no hard edge |
-| A06 | Claude (Opus 5.5) | 2026-11-21 | Solid glass on all buttons and filters (my request); fixed Bug 1 | `css/styles.css`, `js/script.js` | New test: sections independent (5 checks) |
-| A07 | Claude (Opus 5.5) | 2026-11-21 | Applied **my colour palette** site-wide | `css/styles.css`, `index.html`, `projects/*.html` | Contrast measured; before/after screenshots |
-| A08 | Claude (Opus 5.5) | 2026-11-21 | Folder cards (laptop) / stacked cards (phone) — my idea; my first images as WebP | `index.html`, `css/styles.css`, `projects/*.html`, `assets/images/` | Search/filter still work (14 checks); 3 screen sizes |
-| A09 | Claude (Opus 5.5) | 2026-11-21 | Replaced project images with **my new images** | `assets/images/`, `index.html`, `projects/*.html` | Images load on all pages |
-| A10 | Claude (Opus 5.5) | 2026-11-21 | Requirement check; favicon; Lighthouse | `assets/images/favicon.svg`, all pages | Lighthouse 100 ×4 on mobile and desktop |
-| A11 | Claude (Opus 5.5) | 2026-11-21 | Smart contact form | `index.html`, `css/styles.css`, `js/script.js` | 22 form checks |
-| A12 | Claude (Opus 5.5) | 2026-11-21 | Project sort + dates | `index.html`, `css/styles.css`, `js/script.js` | 11 sort checks |
-| A13 | Claude (Opus 5.5) | 2026-11-21 | Documentation drafts; lone-card width fix (Bug 6) | `README.md`, `docs/*.md`, `css/styles.css` 
-| A14 | Claude (Opus 5.5) | 2026-11-21 | Browser test scripts (not in the repo) | none | Run in the AI session after each change |
-
-Every artifact folder in the evidence ZIP (`artifacts/A01…A14`) is the code
+| C01 | Claude (Opus 5.5) | 2026-11-26 to 2026-11-28 | Whole assignment: code review, ideas, all features (A01–A14 below), explanations in Arabic, debugging, tests, Git / GitHub Pages / Formspree help, documentation drafts | all files in the repo | Rejected several ideas and designs and gave my own (section 2); verified with screenshots and automated checks in the session, and on the live site myself (section 5) |
+| A01 | Claude (Opus 5.5) | 2026-11-26 | Clean-up: indentation, name limit 40 → 30, `presentation/` folder | `index.html`, `projects/*.html` | Compared before/after; site unchanged visually |
+| A02 | Claude (Opus 5.5) | 2026-11-26 | "Pin maker" craft section | `index.html`, `css/styles.css`, `js/script.js` | **Rejected**: not used in the final site |
+| A03 | Claude (Opus 5.5) | 2026-11-27 | First version of "A thought behind this" (button + yellow note) and *What's New* from GitHub; shared cache and fetch helpers; phone header and 320 px fixes | `index.html`, `css/styles.css`, `js/script.js`, `projects/*.html` | Kept What's New and the helpers; **replaced the note design** later (A05); 24 checks |
+| A04 | Claude (Opus 5.5) | 2026-11-27 | **My thoughts** translated into English; note fitting on narrow cards and phones | `index.html`, `css/styles.css` | Checked the translation kept my meaning; 24 checks |
+| A05 | Claude (Opus 5.5) | 2026-11-27 | **My note design**: pastel colour, peeking edge, hover tilt, window with blurred background | `index.html`, `css/styles.css`, `js/script.js` | Screenshots of each state; 28 checks |
+| A06 | Claude (Opus 5.5) | 2026-11-27 | Footer links (my GitHub, LinkedIn, email) | `index.html`, `projects/*.html`, `css/styles.css` | Fixed a typo in my email; links checked |
+| A07 | Claude (Opus 5.5) | 2026-11-27 | Contact form sending through Formspree, with error messages and spam trap | `index.html`, `css/styles.css`, `js/script.js` | 11 form checks |
+| A08 | Claude (Opus 5.5) | 2026-11-27 | Connected **my Formspree form** | `index.html` | Real message received in my email from the live site |
+| A09 | Claude (Opus 5.5) | 2026-11-28 | README draft | `README.md` | Used the AI-generated draft without modifications |
+| A10 | Claude (Opus 5.5) | 2026-11-28 | Technical documentation draft | `docs/technical-documentation.md` | Used the AI-generated draft without modifications |
+| A11 | Claude (Opus 5.5) | 2026-11-27 | A ready-made Git repository with 8 commits | none | **Rejected**: I made the commits myself |
+| A12 | Claude (Opus 5.5) | 2026-11-28 | 8 step folders + a commit guide, so I could commit each feature myself | all site files | Committed each step myself after reviewing it |
+| A13 | Claude (Opus 5.5) | 2026-11-28 | Draft of this report | `docs/ai-usage-report.md` | Wrote sections 3, 4 and parts of 5 myself; Reviewed and edited the AI-generated draft, adding my own answers, experiences, and verification details |
+| A14 | Claude (Opus 5.5) | 2026-11-26 to 2026-11-28 | Browser test scripts (not in the repo) | none | Run in the AI session after each change |
+ 
+Every artifact folder in the evidence ZIP (`artifacts/A01…A14`) is the output
 exactly as the AI produced it at that step, before my own edits.
-
+ 
+**Presentation:** I plan to use AI to help draft the presentation script. I will review and edit the script to make sure it reflects my own understanding and explanation of the project.
+ 
 ## 7. Understanding the Code
-
+ 
 I can explain in my own words:
-
-- [ ] How `fetch` + `async/await` load the articles, and why `response.ok` is checked
-- [ ] What `AbortController` does and why the timeout has its own message
-- [ ] Why `latestRequest` stops an old response from replacing a newer one
-- [ ] How the article cache works (`savedAt`, 10-minute TTL, deleting expired data)
-- [ ] Why cards are built with `textContent` and not `innerHTML`
-- [ ] What `createSafeStorage` returns and why `getArea` is a function
-- [ ] How `update()` sorts, filters and searches in one place
-- [ ] Why `"2025-06"` dates can be compared as text, and why `append` reorders cards
-- [ ] Why the selector is `#projects .filter-btn[data-filter]` (Bug 1)
-- [ ] How each form field is an object, and what `touched` is for
-- [ ] `aria-disabled` vs `disabled`
-- [ ] How the email-typo suggestion works
-- [ ] How the CSS variables switch between light and dark mode
-- [ ] How the glass effect is built (tint, border, `inset` shine, `backdrop-filter`)
-- [ ] Why the flap uses a `%` margin, and what margin collapsing is (Bug 4)
-- [ ] How one HTML card becomes two layouts with a media query
-
+ 
+- [x] Why the project card became an `<article>` with a "stretched" link
+- [x] How the hover lift and tilt work (`--note-tilt`, `transform`)
+- [x] What `showModal()` gives for free (Escape, focus, `::backdrop`)
+- [x] How *What's New* gets the commits, and why only the first line is shown
+- [x] What GitHub's rate limit is, and how the cache helps
+- [x] How the form is sent to Formspree (`FormData`, `Accept: application/json`)
+- [x] What the `_gotcha` spam trap does
+- [x] Why `minmax(min(340px, 100%), 1fr)` fixed the small-screen overflow
 ## 8. Evidence
-
-The **AI Evidence ZIP** `202340830-MahaAlsubaie-assignment3-ai-evidence.zip`
+ 
+The **AI Evidence ZIP** `202340830-MahaAlsubaie-assignment4-ai-evidence.zip`
 is submitted on Blackboard with the repository link. It contains:
-
+ 
 - `conversations/`: the complete, unedited export of the conversation (C01)
-- `artifacts/`: A01–A14, each with a `README.md` index
-
+- `artifacts/`: A01–A14, each exactly as the AI produced it
 The ZIP and logs are **not** committed to the repository (`.gitignore`).
-
-Example commit message:
-
+ 
+Example commit message from this repository:
+ 
 ```
-Add smart contact form with per-field validation
-
+Add 'A thought behind this' notes to the project folders
+ 
 Assisted-by: Claude (Opus 5.5)
 ```
-
+ 
 ## 9. Declaration
-
+ 
 > I declare that this report and the attached evidence document all of my AI use in this assignment, with complete and unedited conversations, and that I understand and can explain all the code I submitted. I understand that undeclared AI use or a false declaration will be treated as plagiarism according to KFUPM regulations.
-
+ 
 **Name:** Maha Alsubaie
 **ID:** 202340830
-**Date:** 21 - Nov
+**Date:** 28 November 2026
+ 
