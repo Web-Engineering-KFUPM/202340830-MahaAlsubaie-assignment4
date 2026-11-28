@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Editor settings
+.vscode/
+.idea/
+
+# AI evidence (submitted on Blackboard, not committed)
+*-ai-evidence.zip
+conversations/
+artifacts/
+
+# Logs
+*.log
+node_modules/

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maha Alsubaie — Portfolio</title>
+  <meta name="description" content="Maha Alsubaie — Software Engineering student portfolio: projects, skills, and contact." />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+ <!-- Marks the page as "JavaScript is running" before first paint, so the
+       scroll-reveal styles only hide content when JS is there to reveal it. -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVIGATION ===================== -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#hero" class="logo">Maha<span class="logo-dot">.</span></a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#articles">Reading</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark and light mode">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO SECTION ===================== -->
+    <section id="hero" class="hero">
+      <div class="container hero-content">
+        <!-- Personalised greeting: filled in by js/script.js (time of day + saved name) -->
+        <div id="greeting" class="greeting reveal">
+          <p id="greeting-text" class="greeting-text" aria-live="polite">Welcome 👋</p>
+
+          <form id="greeting-form" class="greeting-form" novalidate>
+            <label for="visitor-name" class="greeting-label">What should I call you?</label>
+            <div class="greeting-row">
+              <input
+                type="text"
+                id="visitor-name"
+                name="visitor-name"
+                placeholder="Your name"
+                maxlength="40"
+                autocomplete="given-name"
+                dir="auto"
+                aria-describedby="name-error"
+              />
+              <button type="submit" class="btn btn-primary btn-small">Say hi</button>
+            </div>
+            <p id="name-error" class="field-error" role="alert" hidden></p>
+          </form>
+
+          <p id="greeting-note" class="greeting-note" hidden>
+            <span id="greeting-note-text"></span>
+            <button type="button" id="greeting-reset" class="link-btn">Not you?</button>
+          </p>
+        </div>
+
+        <p class="section-label reveal" style="--reveal-delay: 80ms">— welcome to my folder —</p>
+        <h1 class="hero-title reveal" style="--reveal-delay: 160ms">Ideas, projects, and progress tucked inside my folder.</h1>
+        <p class="hero-intro reveal" style="--reveal-delay: 240ms">
+          Hi, I'm <strong>Maha Alsubaie</strong>, a Software Engineering student interested in UI/UX
+          and creative digital experiences. 
+          Here are a few things I’ve been making, learning, and improving.
+        </p>
+                <a href="#projects" class="btn btn-primary reveal" style="--reveal-delay: 320ms">Explore My Work</a>
+      </div>
+
+      <!-- Decorative stack of folders, labelled with the words from the hero title.
+           aria-hidden: screen readers skip it because it is only decoration. -->
+      <div class="hero-folders" aria-hidden="true">
+        <div class="folder-stack">
+          <div class="stack-folder stack-back"><span class="stack-tab">progress</span></div>
+          <div class="stack-folder stack-middle"><span class="stack-tab">projects</span></div>
+          <div class="stack-folder stack-front"><span class="stack-tab">ideas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT SECTION ===================== -->
+    <section id="about" class="about section">
+      <div class="container">
+        <p class="section-label reveal">— about me —</p>
+        <h2 class="section-title reveal" style="--reveal-delay: 80ms">A little about me</h2>
+
+        <p class="about-text reveal" style="--reveal-delay: 160ms">
+          I'm a curious, creative problem-solver who believes the best code is written with
+          purpose, not just to make things work. I learn best by doing — building projects,
+          breaking them, and figuring out how to make them better. Along the way, I've come
+          to value collaboration as much as individual craft, and I try to treat every project
+          as a chance to keep growing.
+        </p>
+
+        <div class="skills-card reveal" style="--reveal-delay: 240ms">
+          <p class="section-label small">— skills —</p>
+        <ul class="skills-list" data-stagger>
+            <li class="skill-pill pill-lavender reveal">HTML and CSS</li>
+            <li class="skill-pill pill-lime reveal">JavaScript</li>
+            <li class="skill-pill pill-sky reveal">Responsive Design</li>
+            <li class="skill-pill pill-orchid reveal">Object-Oriented Programming</li>
+            <li class="skill-pill pill-lemon reveal">Figma</li>
+            <li class="skill-pill pill-lavender reveal">WordPress</li>
+            <li class="skill-pill pill-lime reveal">Software Design</li>
+            </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS SECTION ===================== -->
+    <section id="projects" class="projects section">
+      <div class="container">
+        <p class="section-label reveal">— my work —</p>
+        <h2 class="section-title reveal" style="--reveal-delay: 80ms">Projects</h2>
+
+       
+
+        <!-- Filter + live search controls (hidden when JavaScript is off, see CSS) -->
+        <div class="projects-controls reveal" style="--reveal-delay: 160ms">
+          <div class="search-box" role="search">
+            <label for="project-search" class="sr-only">Search projects</label>
+            <input
+              type="search"
+              id="project-search"
+              class="search-input"
+              placeholder="Search by name or tag…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="uiux" aria-pressed="false">UI/UX</button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+          </div>
+
+          <!-- Sort: works together with the filter and search (js/script.js) -->
+          <div class="sort-box">
+            <label for="project-sort">Sort</label>
+            <span class="select-wrap">
+              <select id="project-sort" class="sort-select">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="az">Name A–Z</option>
+              </select>
+            </span>
+          </div>
+
+          <p id="results-count" class="results-count" role="status" aria-live="polite">Showing 2 of 2 projects</p>
+        </div>
+
+        <div id="projects-grid" class="projects-grid" data-stagger>
+
+          <!-- Each project is a folder. One HTML structure, two layouts (see CSS):
+               laptop = glass folder with the image as a paper inside it,
+               mobile = stacked cards with a raised side tab. -->
+
+          <!-- Project 1: Seraj -->
+          <a class="folder-card pc-lavender reveal" href="projects/seraj.html" data-category="uiux" data-date="2024-11">
+            <span class="pc-back" aria-hidden="true"></span>
+            <div class="pc-paper">
+              <img src="assets/images/seraj.webp" alt="Seraj game on a phone: a low-poly map of Saudi regions with a lantern character"
+                   width="378" height="239" loading="lazy" decoding="async" />
+            </div>
+            <div class="pc-front">
+              <span class="pc-tab" aria-hidden="true"></span>
+              <span class="pc-curve" aria-hidden="true"></span>
+              <span class="pc-icon" aria-hidden="true">
+                <!-- lamp: "Seraj" means lamp -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+              </span>
+              <div class="pc-body">
+                <span class="pc-category">UI/UX · <time datetime="2024-11">Nov 2024</time></span>
+                <h3 class="card-title">Seraj</h3>
+                <p class="card-desc">
+                  An augmented reality cultural exploration platform that helps users
+                  discover Saudi heritage through interactive experiences.
+                </p>
+                <ul class="card-tags" aria-label="Project tags">
+                  <li>UI/UX</li>
+                  <li>AR</li>
+                  <li>Figma</li>
+                  <li>Heritage</li>
+                </ul>
+                <span class="card-link">View project <span class="arrow" aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Project 2: GSR Hackathon -->
+          <a class="folder-card pc-lime reveal" href="projects/gsr-hackathon.html" data-category="web" data-date="2025-06">
+            <span class="pc-back" aria-hidden="true"></span>
+            <div class="pc-paper">
+              <img src="assets/images/gsr-hackathon.webp" alt="Global Student Research 2026 logo for the GSR Hackathon"
+                   width="378" height="239" loading="lazy" decoding="async" />
+            </div>
+            <div class="pc-front">
+              <span class="pc-tab" aria-hidden="true"></span>
+              <span class="pc-curve" aria-hidden="true"></span>
+              <span class="pc-icon" aria-hidden="true">
+                <!-- code brackets: a website project -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+              </span>
+              <div class="pc-body">
+                <span class="pc-category">Web · <time datetime="2025-06">Jun 2025</time></span>
+                <h3 class="card-title">GSR Hackathon Website</h3>
+                <p class="card-desc">
+                  A responsive website for the GSR Hackathon, including event information,
+                  navigation, and clear call-to-action sections.
+                </p>
+                <ul class="card-tags" aria-label="Project tags">
+                  <li>Web</li>
+                  <li>HTML &amp; CSS</li>
+                  <li>Responsive</li>
+                  <li>WordPress</li>
+                </ul>
+                <span class="card-link">View project <span class="arrow" aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Empty state: shown by js/script.js when no project matches -->
+        <div id="no-results" class="empty-state" hidden>
+          <p class="empty-title">No projects found</p>
+          <p id="no-results-detail" class="empty-text">Try a different keyword, or clear the filters to see everything.</p>
+          <button type="button" id="clear-filters" class="btn btn-primary btn-small">Clear filters</button>
+       </div>
+      </div>
+    </section>
+
+    <!-- ===================== ARTICLES SECTION (API) ===================== -->
+    <!-- Filled in by initArticles() in js/script.js using the free DEV.to API -->
+    <section id="articles" class="articles section">
+      <div class="container">
+        <p class="section-label reveal">— on my reading list —</p>
+        <h2 class="section-title reveal" style="--reveal-delay: 80ms">Programming Articles</h2>
+        <p class="articles-intro reveal" style="--reveal-delay: 120ms">
+          Fresh articles from the developer community on topics I'm learning. Pick a topic.
+        </p>
+
+        <div class="projects-controls reveal" style="--reveal-delay: 160ms">
+          <div class="filter-group" role="group" aria-label="Choose an article topic">
+            <button type="button" class="filter-btn" data-tag="javascript" aria-pressed="false">JavaScript</button>
+            <button type="button" class="filter-btn" data-tag="css" aria-pressed="false">CSS</button>
+            <button type="button" class="filter-btn" data-tag="webdev" aria-pressed="false">Web Dev</button>
+            <button type="button" class="filter-btn" data-tag="ux" aria-pressed="false">UX</button>
+          </div>
+          <p id="articles-status" class="results-count" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- 1) Loading state: three grey placeholder cards -->
+        <div id="articles-loading" class="articles-grid" aria-hidden="true" hidden>
+          <div class="article-card skeleton"></div>
+          <div class="article-card skeleton"></div>
+          <div class="article-card skeleton"></div>
+        </div>
+
+        <!-- 2) Success state: real article cards are inserted here -->
+        <div id="articles-grid" class="articles-grid"></div>
+
+        <!-- 3) Error state: shown if the API can't be reached -->
+        <div id="articles-error" class="empty-state" hidden>
+          <p id="articles-error-title" class="empty-title">Couldn't load articles</p>
+          <p id="articles-error-text" class="empty-text">
+            The article service didn't respond. Check your connection and try again.
+          </p>
+          <button type="button" id="articles-retry" class="btn btn-primary btn-small">Try again</button>
+        </div>
+
+        <!-- Shown only if JavaScript is turned off -->
+        <noscript>
+          <p class="empty-text">Turn on JavaScript to see the latest articles.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT SECTION ===================== -->
+    <section id="contact" class="contact section">
+      <div class="container">
+ 
+<p class="section-label reveal">— get in touch —</p>
+  <h2 class="section-title reveal" style="--reveal-delay: 80ms">Contact Me</h2>
+        <!-- Smart contact form: every field is checked by js/script.js
+             (initContactForm). Each field has its own error line, linked with
+             aria-describedby so screen readers read the error too. -->
+        <form id="contact-form" class="contact-form reveal" style="--reveal-delay: 160ms" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name"
+                   autocomplete="name" dir="auto" maxlength="60" required
+                   aria-describedby="name-field-error" />
+            <p id="name-field-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com"
+                   autocomplete="email" inputmode="email" required
+                   aria-describedby="email-field-error email-suggestion" />
+            <p id="email-field-error" class="field-error" hidden></p>
+            <!-- "Did you mean …gmail.com?" for common typos -->
+            <p id="email-suggestion" class="field-hint" hidden>
+              Did you mean <button type="button" id="email-suggestion-btn" class="link-btn"></button>?
+            </p>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="message">Message</label>
+              <span id="message-counter" class="char-counter" aria-live="polite">0 / 500</span>
+            </div>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message here..."
+                      maxlength="500" dir="auto" required
+                      aria-describedby="message-field-error message-counter"></textarea>
+            <p id="message-field-error" class="field-error" hidden></p>
+          </div>
+
+          <!-- aria-disabled (not "disabled"): the button still works when pressed,
+               so it can show the visitor which fields still need fixing. -->
+          <button type="submit" id="contact-submit" class="btn btn-primary" aria-disabled="true">Send Message</button>
+          <p id="form-hint" class="field-hint">Fill in all three fields to send your message.</p>
+
+          <p id="form-success" class="form-success" role="status" hidden>
+            ✅ Thank you<span id="form-success-name"></span>! Your message has been received.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Maha Alsubaie. Built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

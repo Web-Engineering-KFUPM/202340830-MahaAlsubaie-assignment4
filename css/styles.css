@@ -1,0 +1,1385 @@
+/* =========================================================
+   Maha Alsubaie — Portfolio Stylesheet (Assignment 3)
+   Pastel folder-card design system
+   ========================================================= */
+
+/* ---------- CSS Variables (Light theme = default) ---------- */
+:root {
+  /* Palette: the brand pastels stay the same in both themes */
+  --lavender: #c6b9ff;
+  --orchid: #ebcaff;
+  --sky: #c5f1ff;
+  --lime: #d9fc8d;
+  --lemon: #fffb7f;
+  --mist: #d9e2f9;
+  --on-pastel: #19090b;          /* text placed on a pastel surface */
+
+  /* Surfaces and text */
+  --bg-color: #ffffff;
+  --section-alt: #d9e2f9;        /* alternate section background */
+  --card-bg: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --text-color: #19090b;
+  --text-muted: #5c5560;
+  --border-soft: rgba(25, 9, 11, 0.08);
+  --shadow-soft: 0 10px 25px rgba(25, 9, 11, 0.08);
+  --shadow-hover: 0 16px 32px rgba(25, 9, 11, 0.14);
+
+  --accent: #4b36b5;             /* deep violet: links, labels, focus (8.4:1 on white) */
+  --focus-ring: rgba(198, 185, 255, 0.55);
+  --error: #d6336c;
+
+  /* Glass buttons + hero glow */
+  --glass-bg: rgba(198, 185, 255, 0.45);  /* lavender glass (main + active buttons) */
+  --glass-clear: rgba(255, 255, 255, 0.7); /* clear glass (unselected filters) */
+  --glass-edge: rgba(75, 54, 181, 0.16);   /* visible edge for clear glass */
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-shine: rgba(255, 255, 255, 0.9);
+  --glass-text: #3d2b9e;
+  --glass-glow: rgba(198, 185, 255, 0.4);
+  --hero-glow-1: rgba(217, 252, 141, 0.45);  /* lime */
+  --hero-glow-2: rgba(198, 185, 255, 0.5);   /* lavender */
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --font-main: "Segoe UI", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ---------- Dark theme ---------- */
+/* Only surfaces, text and glass change. The pastels keep their colour
+   and always carry dark text (--on-pastel), so they pop on the dark page. */
+body[data-theme="dark"] {
+  --bg-color: #19090b;
+  --section-alt: #231a1d;
+  --card-bg: #2d2b2f;
+  --header-bg: rgba(25, 9, 11, 0.88);
+  --text-color: #ffffff;
+  --text-muted: #b9b3bf;
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.55);
+
+  --accent: #c6b9ff;
+  --focus-ring: rgba(198, 185, 255, 0.35);
+  --error: #ff8c8c;
+
+  --glass-bg: rgba(198, 185, 255, 0.22);
+  --glass-clear: rgba(255, 255, 255, 0.06);
+  --glass-edge: rgba(255, 255, 255, 0.18);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-shine: rgba(255, 255, 255, 0.25);
+  --glass-text: #ffffff;
+  --glass-glow: rgba(198, 185, 255, 0.2);
+  --hero-glow-1: rgba(217, 252, 141, 0.12);
+  --hero-glow-2: rgba(198, 185, 255, 0.2);
+}
+
+/* ---------- Reset & base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 80px 0;
+  /* Keeps the section label visible below the sticky header after a nav click. */
+  scroll-margin-top: 24px;
+}
+
+/* Every other section gets a soft tinted background, so the page has rhythm */
+.about,
+.articles {
+  background: var(--section-alt);
+}
+
+.section-label {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+   text-align: center;
+}
+
+.section-label.small {
+  margin-bottom: 14px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 28px;
+}
+
+
+/* ---------- Accessibility helpers ---------- */
+/* Without this, rules like display:flex would override the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
+/* Visually hidden but still read by screen readers (used for the search label). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  border: 1px solid transparent; /* same size with or without a visible border */
+  border-radius: 999px;
+  padding: 14px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Glass button: a see-through tint, a thin bright edge, a shine line on top
+   (inset shadow) and a blur of whatever is behind it (backdrop-filter).
+   The colours come from variables, so dark mode switches automatically. */
+.btn-primary {
+  background: var(--glass-bg);
+  color: var(--glass-text);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 8px 24px var(--glass-glow);
+  -webkit-backdrop-filter: blur(12px); /* Safari */
+  backdrop-filter: blur(12px);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 14px 30px var(--glass-glow);
+}
+.btn-primary:active {
+  transform: translateY(-1px);
+}
+
+.btn-small {
+  padding: 10px 22px;
+  font-size: 0.95rem;
+}
+
+/* A button that looks like an inline text link (e.g. "Not you?") */
+.link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.link-btn:hover {
+  color: var(--text-color);
+}
+
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.logo-dot {
+  color: var(--accent);
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 28px;
+}
+
+.main-nav a {
+  font-weight: 600;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.main-nav a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle {
+  border: none;
+  background: var(--card-bg);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.08);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding: 100px 0 140px;
+  overflow: hidden;
+}
+
+/* Two soft colour glows behind the hero text. They give the glass
+   buttons something colourful to blur, so the glass effect shows.
+   ::before / ::after add them without extra HTML. The gradient fades to
+   transparent at 65%, so only the middle of each circle is visible. */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 560px;
+  height: 560px;
+  left: calc(50% - 600px);
+  top: -40px;
+  background: radial-gradient(circle, var(--hero-glow-1), transparent 65%);
+}
+
+.hero::after {
+  width: 520px;
+  height: 520px;
+  left: calc(50% - 220px);
+  bottom: 0; /* keeps the visible glow inside the hero, so no hard edge */
+  background: radial-gradient(circle, var(--hero-glow-2), transparent 65%);
+}
+
+.hero-content {
+  max-width: 720px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 2.6rem;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.hero-intro {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 32px;
+  max-width: 620px;
+}
+
+.hero-folders {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Stack of three folders, vertically centred in the hero.
+   The hero text is a centred block 720px wide, so its right edge is at
+   50% + 360px. The stack starts just after that, so they never overlap. */
+.folder-stack {
+  position: absolute;
+  left: calc(50% + 360px + 8px);
+  top: 50%;
+  width: 260px;
+  height: 220px;
+  transform: translateY(-50%);
+}
+
+/* Shared look for all three folders */
+.stack-folder {
+  position: absolute;
+  width: 225px;
+  height: 155px;
+  border-radius: 6px 20px 20px 20px; /* small top-left corner where the tab sits */
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* The tab on top of each folder; "inherit" reuses the folder's colour */
+.stack-tab {
+  position: absolute;
+  top: -26px;
+  height: 28px;
+  padding: 5px 16px 0;
+  border-radius: 12px 12px 0 0;
+  background: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--on-pastel);
+  opacity: 0.8;
+}
+
+/* Each folder is shifted down/left a little more than the one behind it,
+   and its tab moves left, so all three labels stay visible. */
+.stack-back {
+  left: 35px;
+  top: 0;
+  background: var(--sky);
+  transform: rotate(4deg);
+}
+.stack-back .stack-tab {
+  left: 125px;
+}
+
+.stack-middle {
+  left: 18px;
+  top: 28px;
+  background: var(--lime);
+  transform: rotate(-2deg);
+}
+.stack-middle .stack-tab {
+  left: 68px;
+}
+
+.stack-front {
+  left: 0;
+  top: 56px;
+  background: var(--lavender);
+}
+.stack-front .stack-tab {
+  left: 0;
+}
+
+/* Dark mode: same pastel folders, just a deeper shadow */
+body[data-theme="dark"] .stack-folder {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+/* Keep the hero label in line with the left-aligned hero text */
+.hero .section-label {
+  text-align: left;
+}
+
+/* Text (720px) + stack (260px) + margins need about 1300px.
+   On narrower screens there is no room, so the decoration is hidden. */
+@media (max-width: 1300px) {
+  .hero-folders {
+    display: none;
+  }
+}
+
+/* ---------- Personalised greeting ---------- */
+.greeting {
+  margin-bottom: 32px;
+}
+
+.greeting-text {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+/* The greeting receives focus from JavaScript after the name is saved. */
+.greeting-text:focus {
+  outline: none;
+}
+
+.greeting-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.greeting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.greeting-row input {
+  flex: 1 1 200px;
+  max-width: 280px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font: inherit;
+  font-size: 0.95rem;
+  background: var(--card-bg);
+  color: var(--text-color);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.greeting-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+.greeting-row input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-error {
+  margin-top: 10px;
+  max-width: 420px;
+  color: var(--error);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.greeting-note {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- About ---------- */
+.about-text {
+  max-width: 720px;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  font-size: 1.05rem;
+   margin-inline: auto;
+  text-align: center
+}
+
+.skills-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.skill-pill {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--on-pastel);
+  cursor: default;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-pill:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: var(--shadow-soft);
+}
+
+.pill-lavender { background: var(--lavender); }
+.pill-lime     { background: var(--lime); }
+.pill-sky      { background: var(--sky); }
+.pill-orchid   { background: var(--orchid); }
+.pill-lemon    { background: var(--lemon); }
+
+/* ---------- Project filter + search controls ---------- */
+.projects-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  margin-bottom: 32px;
+}
+
+/* The controls need JavaScript, so hide them when it is unavailable. */
+html:not(.js) .projects-controls {
+  display: none;
+}
+
+.search-box {
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.search-input {
+  width: 100%;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 12px 20px;
+  font: inherit;
+  font-size: 0.95rem;
+  background: var(--card-bg);
+  color: var(--text-color);
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-btn {
+  /* Same glass family as .btn-primary: clear glass when off, lavender when on */
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-clear);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 8px 20px var(--glass-glow);
+}
+
+.filter-btn.is-active {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  color: var(--glass-text);
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 18px var(--glass-glow);
+}
+
+/* Sort menu: a glass pill like the filter buttons, with its own arrow */
+.sort-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-box label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap::after {
+  content: "▾";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none; /* clicks go through to the select */
+}
+
+.sort-select {
+  appearance: none; /* hide the browser's own arrow */
+  -webkit-appearance: none;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-color);
+  padding: 9px 36px 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-clear);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  cursor: pointer;
+}
+
+.sort-select:focus-visible {
+  border-color: var(--accent);
+}
+
+.sort-select option {
+  color: #19090b; /* the open list uses the system's light menu */
+}
+
+.results-count {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Empty state ("No projects found") ---------- */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  background: var(--card-bg);
+  border: 2px dashed var(--lavender);
+  border-radius: var(--radius-lg);
+  animation: pop-in 0.4s ease;
+}
+
+.empty-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.empty-text {
+  max-width: 460px;
+  margin: 0 auto 20px;
+  color: var(--text-muted);
+}
+
+/* ---------- Projects / Folder Cards ---------- */
+/* One HTML structure, two layouts:
+   - wider than 700px: a glass folder; the project image is a paper inside it
+   - 700px and below:  stacked pastel cards with a raised tab (see media query) */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  align-items: start; /* each folder is as tall as its own content */
+}
+
+/* Each project picks its folder colour */
+.pc-lavender {
+  --c: var(--lavender);
+  --c-glass: rgba(235, 230, 255, 0.96); /* light lavender glass for the front flap */
+}
+.pc-lime {
+  --c: var(--lime);
+  --c-glass: rgba(240, 254, 210, 0.96); /* #f0fed2 from the palette */
+}
+
+.folder-card {
+  --front: var(--c-glass);
+  --paper: #edeae6; /* same grey as the project images, so they blend in */
+  position: relative;
+  display: block;
+  max-width: 520px; /* when the filter leaves one card, it keeps its size instead of filling the row */
+  padding-top: 22px; /* room for the folder tab */
+  color: var(--text-color);
+}
+
+body[data-theme="dark"] .folder-card {
+  --front: rgba(45, 43, 47, 0.97); /* dark glass in dark mode */
+}
+
+/* Back of the folder (with its tab) */
+.pc-back {
+  position: absolute;
+  inset: 22px 0 0 0;
+  background: var(--c);
+  border-radius: 6px 26px 26px 26px;
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.3s ease;
+}
+
+.pc-back::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -22px;
+  width: 120px;
+  height: 26px;
+  background: inherit;
+  border-radius: 16px 16px 0 0;
+}
+
+/* The project image is the paper tucked into the folder */
+.pc-paper {
+  position: absolute;
+  top: 44px;
+  left: 20px;
+  right: 20px;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 5px solid #ffffff;
+  box-shadow: 0 6px 18px rgba(25, 9, 11, 0.12);
+  transition: transform 0.35s ease;
+}
+
+.pc-paper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* show the whole image, never crop its text */
+}
+
+/* Glass front flap. margin-top in % is relative to the card WIDTH, so it
+   always lands at the bottom of the paper, whatever the card size:
+   paper height = (width - 40px) * 9/16. The paper starts 22px below the
+   flap's reference point, and the flap overlaps only its last 14px
+   (the white border), so the whole image, text included, stays visible. */
+.pc-front {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: calc((100% - 40px) * 0.5625 + 22px - 14px);
+  padding-top: 34px; /* space for the tab. Padding, not a margin on .pc-body:
+                        a child's top margin would "collapse" into this one */
+}
+
+.pc-tab,
+.pc-curve {
+  position: absolute;
+  top: 0;
+}
+
+/* Raised tab on the left of the flap */
+.pc-tab {
+  left: 0;
+  width: 46%;
+  height: 34px;
+  background: var(--front);
+  border-radius: 22px 22px 0 0;
+}
+
+/* Smooth inside curve between the tab and the flap body:
+   a square whose corner is "cut" by a transparent circle */
+.pc-curve {
+  left: 46%;
+  top: 12px;
+  width: 22px;
+  height: 22px;
+  background: radial-gradient(circle at 100% 0, transparent 21.5px, var(--front) 22px);
+}
+
+.pc-icon {
+  position: absolute;
+  z-index: 2;
+  left: 22px;
+  top: -10px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--c);
+  color: var(--on-pastel);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 14px rgba(25, 9, 11, 0.1);
+}
+
+.pc-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.pc-body {
+  display: block;
+  padding: 26px 24px 24px;
+  background: var(--front);
+  border-radius: 0 26px 26px 26px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+body[data-theme="dark"] .pc-body {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.pc-category {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.card-tags li {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: var(--text-muted);
+}
+
+body[data-theme="dark"] .card-tags li {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.card-link {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.card-link .arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+/* Hover: pull the paper out of the folder a little */
+.folder-card:hover .pc-paper {
+  transform: translateY(-16px);
+}
+.folder-card:hover .pc-back {
+  box-shadow: var(--shadow-hover);
+}
+.folder-card:hover .card-link .arrow {
+  transform: translateX(6px);
+}
+
+/* ---------- Mobile: stacked cards with a raised tab ---------- */
+@media (max-width: 700px) {
+  .projects-grid {
+    gap: 0;
+  }
+
+  .folder-card {
+    margin-top: 16px; /* the next card's tab overlaps the one above */
+    padding: 18px 18px 40px;
+    background: var(--c);
+    color: var(--on-pastel);
+    border-radius: 0 24px 24px 24px;
+    box-shadow: 0 -8px 20px rgba(25, 9, 11, 0.08);
+  }
+
+  .folder-card:first-child {
+    margin-top: 36px;
+  }
+
+  .pc-back {
+    display: none;
+  }
+
+  /* the paper becomes a normal image at the top of the card */
+  .pc-paper {
+    position: static;
+    display: block;
+    border: none;
+    box-shadow: none;
+    margin-bottom: 16px;
+  }
+
+  /* the flap becomes plain content; its tab moves to the card's top-left */
+  .pc-front {
+    position: static;
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .pc-tab {
+    top: -32px;
+    width: 110px;
+    background: var(--c);
+  }
+
+  .pc-curve {
+    left: 110px;
+    top: -22px;
+    background: radial-gradient(circle at 100% 0, transparent 21.5px, var(--c) 22px);
+  }
+
+  .pc-icon {
+    left: 34px;
+    top: -26px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .pc-body {
+    margin-top: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* pastel cards keep dark text in both themes */
+  .pc-category,
+  .card-desc,
+  .card-tags li {
+    color: rgba(25, 9, 11, 0.72);
+  }
+
+  body[data-theme="dark"] .card-tags li {
+    background: rgba(255, 255, 255, 0.55);
+    border-color: rgba(255, 255, 255, 0.85);
+  }
+
+  .card-link {
+    color: #3d2b9e;
+  }
+
+  .folder-card:hover .pc-paper {
+    transform: none;
+  }
+}
+
+/* ---------- Articles (DEV.to API) ---------- */
+.articles-intro {
+  max-width: 620px;
+  margin: 0 auto 28px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.article-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  border-top: 5px solid var(--lavender);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.article-card:hover,
+.article-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.article-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 420;
+  object-fit: cover;
+  background: var(--border-soft);
+}
+
+.article-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+  flex: 1;
+}
+
+.article-title {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.article-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  /* keep cards even: show at most 3 lines of description */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-meta {
+  margin-top: auto; /* pushes the meta line to the bottom of the card */
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Loading placeholders with a soft shimmer */
+.article-card.skeleton {
+  min-height: 260px;
+  border-top-color: var(--border-soft);
+  background: linear-gradient(90deg, var(--card-bg) 25%, var(--border-soft) 50%, var(--card-bg) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Contact Form ---------- */
+.contact-form {
+  max-width: 560px;
+  margin-inline: auto;
+  background: var(--card-bg);
+  padding: 32px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.form-group {
+  margin-inline: auto;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.form-group input,
+.form-group textarea {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--bg-color);
+  color: var(--text-color);
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+/* ---------- Smart form feedback ---------- */
+/* A field with a problem gets a red border (also while focused) */
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.form-group .field-error {
+  margin-top: 0;
+  max-width: none;
+}
+
+/* Label on the left, character counter on the right */
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.char-counter {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums; /* digits keep the same width, so it doesn't jiggle */
+}
+
+.char-counter.is-short {
+  color: var(--accent); /* still under the minimum */
+}
+
+.char-counter.is-near-limit {
+  color: var(--error); /* close to the 500 limit */
+}
+
+.field-hint {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.field-hint .link-btn {
+  color: var(--accent);
+}
+
+#form-hint {
+  margin-top: 12px;
+}
+
+/* Locked button: looks faded but can still be pressed to show what's missing */
+.btn-primary[aria-disabled="true"] {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.btn-primary[aria-disabled="true"]:hover {
+  transform: none;
+}
+
+.form-success {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--lime);
+  color: var(--on-pastel);
+  font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center;
+  padding: 28px 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+/* ---------- Project Detail Pages ---------- */
+.detail-header {
+  padding: 40px 0 20px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-bg);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease;
+}
+
+.back-btn:hover {
+  transform: translateX(-4px);
+}
+
+.detail-hero-image {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain; /* show the whole image (its text included) */
+  background: #edeae6; /* same grey as the image, so the extra space blends in */
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  margin: 20px 0 40px;
+}
+
+.detail-block {
+  margin-bottom: 40px;
+}
+
+.detail-block h2 {
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+  color: var(--accent);
+}
+
+.detail-block ul {
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--text-muted);
+}
+
+.detail-block ul li {
+  margin-bottom: 8px;
+}
+
+.detail-block p {
+  color: var(--text-muted);
+}
+/* ---------- Animations ---------- */
+/* Scroll reveal: the element starts invisible (only when JS is running) and
+   script.js adds .is-visible once it scrolls into view. The reveal is an
+   animation with "backwards" fill, so it leaves no transform behind afterwards
+   and the card hover lift keeps working. */
+.js .reveal:not(.is-visible) {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: reveal-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+.pop-in {
+  animation: pop-in 0.4s ease;
+}
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+
+/* Respect visitors who ask their device for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal:not(.is-visible) {
+    opacity: 1;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ---------- Responsive breakpoints ---------- */
+@media (max-width: 860px) {
+  .hero-title {
+    font-size: 2.1rem;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-wrap {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .main-nav ul {
+    gap: 16px;
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    padding: 60px 0 90px;
+  }
+
+  .hero-title {
+    font-size: 1.7rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .contact-form {
+    padding: 22px;
+  }
+
+  .results-count {
+    margin-left: 0;
+    width: 100%;
+  }
+}
