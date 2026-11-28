@@ -502,6 +502,8 @@
         - Extras: character counter, "Did you mean …?" for email typos,
           and the name is pre-filled from the greeting.
      --------------------------------------------------------- */
+  const CONTACT_EMAIL = "alsubaie.mha@gmail.com"; // shown if sending fails
+  const SEND_TIMEOUT_MS = 10000;
   const MESSAGE_MIN = 20;
   const MESSAGE_MAX = 500;
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // something@something.xx
@@ -557,6 +559,7 @@
     const submitBtn = document.getElementById("contact-submit");
     const formHint = document.getElementById("form-hint");
     const success = document.getElementById("form-success");
+    const errorBox = document.getElementById("form-error");
     const successName = document.getElementById("form-success-name");
     const counter = document.getElementById("message-counter");
     const suggestion = document.getElementById("email-suggestion");
@@ -666,28 +669,60 @@
         return;
       }
 
-      // Step 3: all good. Simulate sending (there is no server).
-      const { name } = nameField.validate(nameField.input.value);
-      form.dataset.sending = "true";
-      submitBtn.textContent = "Sending…";
-      submitBtn.setAttribute("aria-busy", "true");
+      // Step 3: all good. Send it to Formspree, which emails it to me.
+      sendMessage(nameField.validate(nameField.input.value).name);
+    });
 
-      setTimeout(() => {
-        // Step 4: reset everything and thank the visitor by first name.
-        form.reset();
-        fields.forEach((field) => {
-          field.touched = false;
-          showFieldError(field);
+    // Puts the form back to its starting state after a successful send.
+    function resetForm() {
+      form.reset();
+      fields.forEach((field) => {
+        field.touched = false;
+        showFieldError(field);
+      });
+      prefillName();
+      updateCounter();
+      updateSuggestion();
+      updateSubmitState();
+    }
+
+    function setSending(isSending) {
+      if (isSending) form.dataset.sending = "true";
+      else delete form.dataset.sending;
+      submitBtn.textContent = isSending ? "Sending…" : "Send Message";
+      if (isSending) submitBtn.setAttribute("aria-busy", "true");
+      else submitBtn.removeAttribute("aria-busy");
+    }
+
+    async function sendMessage(name) {
+      errorBox.hidden = true;
+      success.hidden = true;
+
+      // The form address still has the placeholder: say so instead of failing silently.
+      if (form.action.includes("FORM_ID")) {
+        showSendError("The form isn't connected yet.");
+        return;
+      }
+      if (!navigator.onLine) {
+        showSendError("You're offline. Connect to the internet and press Send again.");
+        return;
+      }
+
+      setSending(true);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form), // name, email, message + the hidden fields
+          headers: { Accept: "application/json" }, // ask Formspree for JSON instead of its own page
+          signal: controller.signal,
         });
-        prefillName();
-        updateCounter();
-        updateSuggestion();
-        updateSubmitState();
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-        submitBtn.textContent = "Send Message";
-        submitBtn.removeAttribute("aria-busy");
-        delete form.dataset.sending;
-
+        // Sent: reset the form and thank the visitor by first name.
+        resetForm();
         successName.textContent = `, ${name.split(" ")[0]}`;
         success.hidden = false;
         replayAnimation(success, "pop-in");
@@ -695,8 +730,28 @@
         hideTimer = setTimeout(() => {
           success.hidden = true;
         }, 6000);
-      }, 700);
-    });
+      } catch (error) {
+        // Keep what they typed, so nothing is lost.
+        showSendError(
+          error.name === "AbortError"
+            ? "Sending is taking too long. Please try again."
+            : "Your message couldn't be sent. Please try again in a moment."
+        );
+      } finally {
+        clearTimeout(timer);
+        setSending(false);
+      }
+    }
+
+    // Shows a sending problem, with my email address as a backup.
+    function showSendError(message) {
+      errorBox.textContent = `${message} You can also email me at `;
+      const mail = createElement("a", "", CONTACT_EMAIL);
+      mail.href = `mailto:${CONTACT_EMAIL}`;
+      errorBox.append(mail, ".");
+      errorBox.hidden = false;
+      replayAnimation(errorBox, "pop-in");
+    }
 
     prefillName();
     updateCounter();

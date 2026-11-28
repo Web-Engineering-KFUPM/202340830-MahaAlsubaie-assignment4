@@ -365,7 +365,14 @@
         <!-- Smart contact form: every field is checked by js/script.js
              (initContactForm). Each field has its own error line, linked with
              aria-describedby so screen readers read the error too. -->
-        <form id="contact-form" class="contact-form reveal" style="--reveal-delay: 160ms" novalidate>
+        <!-- Messages are delivered to my email by Formspree (a free form service),
+             because this site has no server of its own. action = my Formspree form. -->
+        <form id="contact-form" class="contact-form reveal" style="--reveal-delay: 160ms"
+              action="https://formspree.io/f/mzerwqpq" method="POST" novalidate>
+          <!-- Spam trap: hidden from people; bots that fill it are ignored by Formspree -->
+          <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="_subject" value="New message from my portfolio" />
+
           <div class="form-group">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" placeholder="Your full name"
@@ -403,8 +410,9 @@
           <p id="form-hint" class="field-hint">Fill in all three fields to send your message.</p>
 
           <p id="form-success" class="form-success" role="status" hidden>
-            ✅ Thank you<span id="form-success-name"></span>! Your message has been received.
+            ✅ Thank you<span id="form-success-name"></span>! Your message was sent. I'll reply by email soon.
           </p>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
         </form>
       </div>
     </section>
