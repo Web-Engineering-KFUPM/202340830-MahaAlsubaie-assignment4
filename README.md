@@ -156,6 +156,16 @@ The full log, what I changed, how I verified it, and my declaration are in
 [`docs/ai-usage-report.md`](docs/ai-usage-report.md). The full conversation and
 the unedited AI output are submitted in the AI Evidence ZIP on Blackboard, not
 in this repository.
+
+# Conversation export (C01) — pending
+
+I requested the full export of my Claude conversation (C01) from
+Settings > Privacy > Export data on 28 November 2026 at [time].
+Claude says the export can take up to 12 hours to be ready.
+
+The complete, unedited conversation will be added to this folder as soon as
+the export arrives, and I will resubmit this ZIP.
+
  
 ## Author
  
